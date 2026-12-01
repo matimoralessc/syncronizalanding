@@ -184,8 +184,8 @@ export default function Heroe({ reducido }) {
         {/* ---- Leyendas que acompañan la subida --------------------------- */}
         <div className="sombra-texto pointer-events-none absolute inset-x-0 top-0 z-10 px-6 pt-24 sm:px-12 lg:px-16">
           {[
+            { eti: 'El agente Syncroniza', txt: 'Presenta la obra y la recorre con su equipo, sobre el modelo real.' },
             { eti: 'Ciclos de hormigonado', txt: 'Cada elemento aparece en la fecha programada, con el color de su ciclo.' },
-            { eti: 'Programa vinculado al modelo', txt: 'El desplazamiento recorre el programa de Panorámica sobre su modelo IFC.' },
           ].map((l, k) => (
             <div
               key={l.eti}

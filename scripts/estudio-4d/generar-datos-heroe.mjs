@@ -15,7 +15,8 @@ const visiblesDe = (t) => Object.entries(t.porModelo)
 const tareas = crudo.tareas.map((t) => ({ ...t, n: visiblesDe(t) })).filter((t) => t.n > 0);
 const total = tareas.reduce((a, t) => a + t.n, 0);
 
-const toma = TOMAS.heroe;
+// La toma con que se grabó el héroe (desde dic-2026, heroe_agente).
+const toma = TOMAS[process.argv[3] ?? 'heroe'];
 const dias = [];
 const hormigonados = [];
 for (let i = 0; i < toma.cuadros; i++) {

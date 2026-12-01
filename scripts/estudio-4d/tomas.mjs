@@ -141,6 +141,36 @@ export const TOMAS = {
     },
   },
 
+  // La vertical del héroe con el agente (teléfonos, 9:16). Igual que la
+  // horizontal pero cerrando como heroe_vertical: parada en el extremo turquesa
+  // mirando a lo largo, con el edificio en los dos tercios de abajo.
+  heroe_agente_vertical: {
+    cuadros: 480,
+    entorno: true,
+    preparar: async (page) => { await apagarCanerias(page); await lente(page, 50); },
+    terminar: encenderTodo,
+    agente: {
+      ...AGENTE,
+      en: (t) => (t < 0.11 ? { gesto: 'saludar' } : t < 0.4 ? { gesto: 'mostrar', pantalla: '4d' } : { gesto: 'reposo' }),
+      rumbo: (CERCA.az * Math.PI) / 180,
+    },
+    en(t) {
+      const k = suave(tramo(t, 0.14, 0.5));
+      const km = suave(tramo(t, 0.24, 0.55));
+      const m = suave(tramo(t, 0.3, 1));
+      // En vertical el agente va más abajo en el cuadro: arriba van los textos.
+      const cabeza = [AGENTE.x, 0.3 + 1.55, AGENTE.z];
+      const miraGeneral = [CENTRO[0], lerp(12, 17, m), CENTRO[2] - 6];
+      const mira = [lerp(cabeza[0], miraGeneral[0], km), lerp(cabeza[1], miraGeneral[1], km), lerp(cabeza[2], miraGeneral[2], km)];
+      const azCerca = lerp(CERCA.az - 10, CERCA.az, suave(tramo(t, 0, 0.2)));
+      const az = lerp(lerp(azCerca, 166, k), 194, m * k);
+      const el = lerp(CERCA.el, lerp(46, 30, m), k);
+      const R = Math.exp(lerp(Math.log(CERCA.R + 1.2), Math.log(lerp(150, 122, m)), k));
+      const dia = diaPorAvance(tramo(t, 0.2, 0.9));
+      return { pos: orbita(az, el, R, mira), mira, dia };
+    },
+  },
+
   // El héroe: el terreno vacío y, mientras la cámara se abre y gira, el
   // edificio se levanta ciclo por ciclo hasta quedar de costado con los 8
   // colores. Pensada para scroll: el primer cuadro es el póster y el último se
