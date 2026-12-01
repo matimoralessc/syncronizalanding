@@ -120,9 +120,9 @@ export async function encenderTodo(page) {
 }
 
 // ── El héroe con el agente (dic-2026) ───────────────────────────────────────
-// Dónde está parado: la explanada de la faena frente al extremo de la torre,
+// Dónde está parado: adentro del cierre de la faena, frente al extremo de la torre,
 // con la torre detrás (probado con probar-agente.mjs en el 4D local).
-export const AGENTE = { x: -14, z: 22 };
+export const AGENTE = { x: -14, z: 15 };
 const CERCA = { R: 4.6, el: 9, az: 8 };
 
 export const TOMAS = {
@@ -163,7 +163,10 @@ export const TOMAS = {
       // Mientras saluda la cámara ya se mueve un poco: el scroll siempre hace algo.
       const azCerca = lerp(CERCA.az - 10, CERCA.az, suave(tramo(t, 0, 0.2)));
       const az = lerp(lerp(azCerca, 34, k), 97, m * k);
-      const el = lerp(CERCA.el, lerp(30, 15, m), k);
+      // La altura sube antes que el radio: así la cámara pasa por encima del
+      // cierre de la faena (2,4 m, a unos 6 m del agente) y no lo atraviesa.
+      const ke = suave(tramo(t, 0.14, 0.36));
+      const el = lerp(CERCA.el, lerp(30, 15, m), ke);
       const R = Math.exp(lerp(Math.log(CERCA.R), Math.log(lerp(178, 140, m)), k));
       const dia = diaPorAvance(tramo(t, 0.2, 0.9));
       // El texto de la landing va arriba a la izquierda: el sujeto a la derecha.

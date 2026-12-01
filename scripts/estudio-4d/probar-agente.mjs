@@ -9,6 +9,7 @@ const [, , xs = '-6', zs = '24', az = '30', el = '8', R = '7', gesto = 'saludar'
 const { page } = await E.conectar();
 await E.instrumentar(page);
 console.log('entorno:', await E.entorno(page, true));
+if (process.env.TODO) console.log('todo:', await E.presentarTodo(page));
 const cdp = await E.modoCine(page, { ancho: 1280, alto: 720 });
 const x = +xs, z = +zs;
 const suelo = await page.evaluate(async ({ x, z }) => {
