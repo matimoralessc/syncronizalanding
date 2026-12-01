@@ -1,19 +1,26 @@
 import { useEffect, useImperativeHandle, useRef, useState } from 'react';
 
-// El agente Syncroniza en 3D parado sobre el teléfono del chat (Agente.jsx):
-// el mismo del visor 4D. Se baja (three y el modelo) recién cuando la sección
-// se acerca a la pantalla; sin WebGL queda el espacio vacío y el chat igual.
-// `ref` expone pensar(pantalla), responder() y gesto(g, segundos).
-export default function AgenteVivo({ ref }) {
+// El agente Syncroniza en 3D (el mismo del visor 4D, ../agente/escenario.ts).
+// Llena el contenedor que lo envuelve. Se baja (three y el modelo) recién
+// cuando la sección se acerca a la pantalla; sin WebGL queda el espacio vacío.
+// `ref` expone actuar(gesto, pantalla, segundos, luego), pensar(pantalla),
+// responder() y gesto(g, segundos).
+export default function AgenteVivo({ ref, className = '' }) {
   const canvas = useRef(null);
   const agente = useRef(null);
+  const pendiente = useRef(null);
   const [listo, setListo] = useState(false);
 
-  useImperativeHandle(ref, () => ({
-    pensar: (p) => agente.current?.pensar(p),
-    responder: () => agente.current?.responder(),
-    gesto: (g, s) => agente.current?.gesto(g, s),
-  }), []);
+  useImperativeHandle(ref, () => {
+    // Lo que se pide antes de que cargue se aplica al llegar (sólo lo último).
+    const llamar = (f) => (agente.current ? f(agente.current) : (pendiente.current = f));
+    return {
+      actuar: (g, p, s, l) => llamar((a) => a.actuar(g, p, s, l)),
+      pensar: (p) => llamar((a) => a.pensar(p)),
+      responder: () => llamar((a) => a.responder()),
+      gesto: (g, s) => llamar((a) => a.gesto(g, s)),
+    };
+  }, []);
 
   useEffect(() => {
     let vivo = true;
@@ -27,6 +34,8 @@ export default function AgenteVivo({ ref }) {
         creado = await AgenteEnPagina.crear(canvas.current);
         if (!vivo) { creado.destruir(); return; }
         agente.current = creado;
+        pendiente.current?.(creado);
+        pendiente.current = null;
         setListo(true);
       } catch (err) {
         console.warn('[agente] sin agente 3D:', err);
@@ -37,9 +46,7 @@ export default function AgenteVivo({ ref }) {
   }, []);
 
   return (
-    <div className="relative z-10 mx-auto -mb-[10px] flex h-[220px] max-w-[440px] justify-end pr-4 sm:h-[260px]" aria-hidden="true">
-      <canvas ref={canvas}
-        className={`h-full w-[178px] transition-opacity duration-700 sm:w-[210px] ${listo ? 'opacity-100' : 'opacity-0'}`} />
-    </div>
+    <canvas ref={canvas} aria-hidden="true"
+      className={`block h-full w-full transition-opacity duration-700 ${listo ? 'opacity-100' : 'opacity-0'} ${className}`} />
   );
 }

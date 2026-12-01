@@ -31,6 +31,7 @@ export class AgenteEnPagina {
   private despues: Gesto = "reposo";
   private reloj = 0;
   private observador: IntersectionObserver;
+  private tamano: ResizeObserver;
   private yaSaludo = false;
 
   static async crear(canvas: HTMLCanvasElement): Promise<AgenteEnPagina> {
@@ -62,7 +63,8 @@ export class AgenteEnPagina {
     }, { threshold: [0, 0.6] });
     this.observador.observe(canvas);
     window.addEventListener("pointermove", this.alMouse, { passive: true });
-    window.addEventListener("resize", this.medir);
+    this.tamano = new ResizeObserver(() => { this.medir(); if (this.visible) this.renderer.render(this.escena, this.camara); });
+    this.tamano.observe(canvas);
     document.addEventListener("visibilitychange", this.alVer);
   }
 
@@ -95,6 +97,12 @@ export class AgenteEnPagina {
     this.hasta = segundos ? this.reloj + segundos : 0;
     this.despues = luego;
     this.seguir();
+  }
+
+  /** Un gesto con la tablet en esa pantalla (las capacidades de la sección). */
+  actuar(g: Gesto, pantalla?: Pantalla, segundos = 0, luego: Gesto = "reposo"): void {
+    if (pantalla) this.agente.ponerPantalla(pantalla);
+    this.gesto(g, segundos, luego);
   }
 
   /** Pensando: mira la tablet con esa pantalla. */
@@ -140,7 +148,7 @@ export class AgenteEnPagina {
     cancelAnimationFrame(this.cuadro);
     this.observador.disconnect();
     window.removeEventListener("pointermove", this.alMouse);
-    window.removeEventListener("resize", this.medir);
+    this.tamano.disconnect();
     document.removeEventListener("visibilitychange", this.alVer);
     this.renderer.dispose();
   }
