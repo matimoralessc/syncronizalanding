@@ -90,7 +90,57 @@ export async function encenderTodo(page) {
   await lente(page, 60);
 }
 
+// ── El héroe con el agente (dic-2026) ───────────────────────────────────────
+// Dónde está parado: la explanada de la faena frente al extremo de la torre,
+// con la torre detrás (probado con probar-agente.mjs en el 4D local).
+export const AGENTE = { x: -14, z: 22 };
+const CERCA = { R: 4.6, el: 9, az: 8 };
+
 export const TOMAS = {
+  // El héroe renovado: abre en primer plano con el agente Syncroniza, que
+  // saluda sobre el terreno vacío y muestra el 4D en su tablet; la cámara sube
+  // y se abre hasta el plano general mientras el edificio se levanta ciclo por
+  // ciclo, con el barrio, el sol y la cordillera alrededor (el entorno del
+  // visor, no el fondo negro de la versión de octubre).
+  heroe_agente: {
+    cuadros: 480,
+    entorno: true,
+    preparar: async (page) => { await apagarCanerias(page); await lente(page, 36); },
+    terminar: encenderTodo,
+    agente: {
+      ...AGENTE,
+      // Gesto según el cuadro: saluda, muestra la tablet y la deja en reposo cuando ya se ve chico.
+      en(t) {
+        if (t < 0.11) return { gesto: 'saludar' };
+        if (t < 0.4) return { gesto: 'mostrar', pantalla: '4d' };
+        return { gesto: 'reposo' };
+      },
+      // Mira a la cámara del primer plano.
+      rumbo: Math.atan2(Math.sin((CERCA.az * Math.PI) / 180), Math.cos((CERCA.az * Math.PI) / 180)),
+    },
+    en(t) {
+      // Dos tramos que se encadenan sin corte: el acercamiento al agente se
+      // abre (k) hacia la órbita del héroe de siempre (m).
+      // k: la cámara se aleja (radio y altura); km: el punto mirado pasa del
+      // agente a la torre más tarde, para no perderlo mientras se abre el plano.
+      const k = suave(tramo(t, 0.14, 0.5));
+      const km = suave(tramo(t, 0.24, 0.55));
+      const m = suave(tramo(t, 0.3, 1));
+      const cabeza = [AGENTE.x, 0.3 + 1.15, AGENTE.z];
+      const miraGeneral = [CENTRO[0], lerp(2, 9.5, m), CENTRO[2]];
+      const mira = [lerp(cabeza[0], miraGeneral[0], km), lerp(cabeza[1], miraGeneral[1], km), lerp(cabeza[2], miraGeneral[2], km)];
+      // Mientras saluda la cámara ya se mueve un poco: el scroll siempre hace algo.
+      const azCerca = lerp(CERCA.az - 10, CERCA.az, suave(tramo(t, 0, 0.2)));
+      const az = lerp(lerp(azCerca, 34, k), 97, m * k);
+      const el = lerp(CERCA.el, lerp(30, 15, m), k);
+      const R = Math.exp(lerp(Math.log(CERCA.R), Math.log(lerp(178, 140, m)), k));
+      const dia = diaPorAvance(tramo(t, 0.2, 0.9));
+      // El texto de la landing va arriba a la izquierda: el sujeto a la derecha.
+      const desfase = [lerp(-0.17 * R, lerp(-30, -6, m), km), lerp(0, -8, m) * km, 0];
+      return { pos: orbita(az, el, R, mira), mira, dia, desfase };
+    },
+  },
+
   // El héroe: el terreno vacío y, mientras la cámara se abre y gira, el
   // edificio se levanta ciclo por ciclo hasta quedar de costado con los 8
   // colores. Pensada para scroll: el primer cuadro es el póster y el último se
