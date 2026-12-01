@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Revelar from './Revelar.jsx';
+import AgenteVivo from './AgenteVivo.jsx';
 import { OBRA, EVM, FAMILIAS, planPct, fechaDeSemana } from '../anim/datos/obra.js';
 import { num, fechaCorta } from '../anim/marca.js';
 
@@ -26,37 +27,44 @@ const corte = fechaCorta(fechaDeSemana(OBRA.corte));
 const RESPUESTAS = [
   {
     pregunta: '¿Cómo va el avance de la obra?',
+    pantalla: 'curva',
     claves: ['avance', 'atras', 'curva', 'spi', 'plazo', 'va la obra', 'como vamos'],
     respuesta: `Al corte del ${corte} vamos en *${pts(EVM.realCorte)} %* contra ${pts(EVM.planCorte)} % programado: ${pts(brecha)} puntos abajo, unas *${num(semanasAtraso, 1)} semanas de atraso* (SPI ${num(EVM.spi, 2)}).\n\nLa principal desviación está en la obra gruesa de la torre, desplazada por las lluvias de invierno.`,
   },
   {
     pregunta: '¿Qué familia de costos está más complicada?',
+    pantalla: 'costos',
     claves: ['costo', 'familia', 'gasto', 'presupuesto', 'plata', 'cpi', 'complicad'],
     respuesta: `*${peorFamilia.nombre}*: lleva ${pts(peorFamilia.uso)} % de su presupuesto gastado con ${pts(EVM.realCorte)} % de avance de la obra. El gasto avanza más rápido que la obra.\n\nEl CPI de la obra está en ${num(EVM.cpi, 2)}.`,
   },
   {
     pregunta: '¿Cuánto le hemos facturado a Hormigones Andes?',
+    pantalla: 'costos',
     claves: ['factur', 'pag', 'proveedor', 'hormigones andes', 'iconstruye'],
     respuesta: 'A *Hormigones Andes* van 38 facturas por *$412.684.300* neto. Pagadas 31; por pagar *$58.920.000*, la más antigua de hace 34 días.\n\nEl detalle por factura está en Costos → Maestro de proveedores.',
   },
   {
     pregunta: '¿Cuántos m³ necesito para el lunes?',
+    pantalla: '4d',
     claves: ['m3', 'm³', 'hormig', 'lunes', 'cubic', 'losa'],
     respuesta: 'Para el lunes hay planificados *84,6 m³* en el 4D: losa del piso 14, sectores 1 y 2 (H-30).\n\nSe requieren 12 camiones de 7,5 m³, con margen de una guía.',
   },
   {
     pregunta: '¿Qué restricciones vencen esta semana?',
+    pantalla: 'programa',
     claves: ['restric', 'vence', 'compromiso', 'last planner', 'pendiente', 'ppc'],
     respuesta: 'Vencen 3 esta semana:\n\n• *R-044* Moldaje losa piso 12 · M. Díaz · 14/10\n• *R-047* No llegó el fierro del piso 13 · Juan Soto · 15/10\n• *R-046* Grúa en mantención el jueves · P. Rojas · 15/10',
   },
   {
     pregunta: '¿Quién validó la última guía?',
+    pantalla: 'recorrido',
     claves: ['quien', 'quién', 'valid', 'ultima', 'última', 'guia', 'guía'],
     respuesta: 'La guía *N° 48213* de Hormigones Andes (7,5 m³ H-30, losa piso 13) la validó *Claudio Reyes* hoy a las 11:41, desde el WhatsApp.',
   },
 ];
 const NO_SE = 'Esa consulta se revisa con los datos de su obra en la demostración.\n\nPruebe con una de las preguntas sugeridas.';
 
+// La respuesta que más claves calza (null: no sabe).
 function responder(texto) {
   const t = texto.toLowerCase();
   let mejor = null, puntos = 0;
@@ -64,7 +72,7 @@ function responder(texto) {
     const n = r.claves.filter((c) => t.includes(c)).length;
     if (n > puntos) { mejor = r; puntos = n; }
   }
-  return mejor ? mejor.respuesta : NO_SE;
+  return mejor;
 }
 
 // *negrita* de WhatsApp y saltos de línea.
@@ -94,6 +102,8 @@ export default function Agente() {
     return () => window.removeEventListener('keydown', tecla);
   }, [verFilm]);
   const lista = useRef(null);
+  // El agente 3D sobre el teléfono: piensa con la tablet y responde.
+  const vivo = useRef(null);
   const usadas = new Set(mensajes.filter((m) => m.de === 'yo').map((m) => m.t));
 
   useEffect(() => {
@@ -106,10 +116,14 @@ export default function Agente() {
     setMensajes((m) => [...m, { de: 'yo', t: limpio, h: hora() }]);
     setEntrada('');
     setEscribiendo(true);
-    const r = RESPUESTAS.find((x) => x.pregunta === limpio)?.respuesta ?? responder(limpio);
+    const elegida = RESPUESTAS.find((x) => x.pregunta === limpio) ?? responder(limpio);
+    const r = elegida?.respuesta ?? NO_SE;
+    vivo.current?.pensar(elegida?.pantalla ?? '4d');
     setTimeout(() => {
       setEscribiendo(false);
       setMensajes((m) => [...m, { de: 'bot', t: r, h: hora() }]);
+      if (elegida) vivo.current?.responder();
+      else vivo.current?.gesto('hablar', 2.5);
     }, 900 + Math.min(1400, r.length * 6));
   }
 
@@ -159,7 +173,8 @@ export default function Agente() {
 
         {/* El chat */}
         <div className="min-w-0 lg:col-span-6">
-          <div className="mx-auto flex h-[600px] max-w-[440px] flex-col overflow-hidden rounded-[28px] border border-white/15 bg-[#0b141a] shadow-2xl">
+          <AgenteVivo ref={vivo} />
+          <div className="relative mx-auto flex h-[560px] max-w-[440px] flex-col overflow-hidden rounded-[28px] border border-white/15 bg-[#0b141a] shadow-2xl">
             <div className="flex items-center gap-3 bg-[#1f2c33] px-4 py-3">
               <img src="/agente-syncroniza.webp" alt="" width={40} height={40} className="h-10 w-10 rounded-full" />
               <div className="min-w-0">
