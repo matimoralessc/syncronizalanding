@@ -185,7 +185,7 @@ export default function Heroe({ reducido }) {
         <div className="sombra-texto pointer-events-none absolute inset-x-0 top-0 z-10 px-6 pt-24 sm:px-12 lg:px-16">
           {[
             { eti: 'El agente Syncroniza', txt: 'Presenta la obra y la recorre con su equipo, sobre el modelo real.' },
-            { eti: 'Ciclos de hormigonado', txt: 'Cada elemento aparece en la fecha programada, con el color de su ciclo.' },
+            { eti: 'Obra gruesa en hormigón', txt: 'Cada losa y cada muro aparecen en la fecha del programa; lo recién hormigonado se ve fresco.' },
           ].map((l, k) => (
             <div
               key={l.eti}

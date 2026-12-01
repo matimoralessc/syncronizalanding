@@ -178,3 +178,38 @@ export async function entorno(page, encender = true) {
   if (cambio === 'cambiado') await page.waitForTimeout(12000);
   return cambio;
 }
+
+// Una casilla del menú «Aspecto» del 4D (por ejemplo 'data-realista', el
+// hormigón realista), igual que la marca una persona. Se guarda en el perfil
+// del estudio, no en la obra.
+export async function aspecto(page, atributo, encender = true) {
+  return page.evaluate(async ({ atributo, encender }) => {
+    const btn = document.getElementById('btn-aspecto');
+    if (!btn) return 'sin botón';
+    btn.click();
+    await new Promise((r) => setTimeout(r, 300));
+    const caja = document.querySelector(`#menu-aspecto input[${atributo}]`);
+    if (!caja) { btn.click(); return 'sin opción'; }
+    const antes = caja.checked;
+    if (antes !== encender && !caja.disabled) caja.click();
+    btn.click();
+    return antes === encender ? 'ya estaba' : 'cambiado';
+  }, { atributo, encender });
+}
+
+// «Todo para presentar» del menú Aspecto: entorno detallado, hormigón realista,
+// fierros, agua, nubes, acabado de cine y calidad de presentación de una vez.
+export async function presentarTodo(page) {
+  const r = await page.evaluate(async () => {
+    const btn = document.getElementById('btn-aspecto');
+    if (!btn) return 'sin botón';
+    btn.click();
+    await new Promise((r) => setTimeout(r, 300));
+    const b = document.querySelector('#menu-aspecto [data-presentar-todo]');
+    if (!b) { btn.click(); return 'sin opción'; }
+    b.click();
+    return 'puesto';
+  });
+  await page.waitForTimeout(15000);
+  return r;
+}

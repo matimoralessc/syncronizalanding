@@ -8,6 +8,8 @@ import path from 'node:path';
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const ctx = await chromium.launchPersistentContext(path.join(aqui, 'perfil'), {
   headless: false,
+  // El Chromium que ya está en caché, si se pasa (no bajar otro con el disco justo).
+  executablePath: process.env.CHROME || undefined,
   viewport: null,
   args: [
     '--remote-debugging-port=9333',

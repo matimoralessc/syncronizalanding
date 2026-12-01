@@ -81,6 +81,35 @@ async function prepararInterfaz(page) {
 // Se ajusta mirando una captura (filas de 22 px, ver gantt.ts ROW_HEIGHT).
 export const FILA_OBRA_GRUESA = 53;
 
+async function realista(page) {
+  // Con hormigón realista los anclajes del soil nailing (líneas rojas) se ven
+  // como un dibujo pegado encima: se apagan durante la toma, como las cañerías.
+  // Lo mismo con los ejes del cálculo (líneas rojas con su círculo, «EJE 1»,
+  // «EJE A»): el visor los deja siempre a la vista como referencia.
+  const ejes = await page.evaluate(async () => {
+    let n = 0;
+    for (const m of window.ctx.fragments.list.values()) {
+      if (/Soil/i.test(m.modelId)) { m.object.visible = false; continue; }
+      const cats = (await m.getItemsOfCategories([/^IFCGRID$/, /^IFCBUILDINGELEMENTPROXY$/])) ?? {};
+      const ids = [...(cats.IFCGRID ?? [])];
+      const prox = cats.IFCBUILDINGELEMENTPROXY ?? [];
+      if (prox.length) {
+        const datos = (await m.getItemsData(prox, { attributesDefault: false, attributes: ['Name'] })) ?? [];
+        prox.forEach((id, i) => { if (/^\s*(EJE|GRID|GRILLA)\b/i.test(String(datos[i]?.Name?.value ?? ''))) ids.push(id); });
+      }
+      if (ids.length) { await m.setVisible(ids, false); n += ids.length; }
+    }
+    await window.ctx.fragments.core.update(true);
+    window.ctx.world.renderer.needsUpdate = true;
+    return n;
+  });
+  console.log('ejes apagados:', ejes);
+  // Calidad completa: todo lo de presentar (entorno detallado, hormigón
+  // realista, fierros, agua, nubes, acabado de cine, supermuestreo).
+  const { presentarTodo } = await import('./estudio.mjs');
+  console.log('todo para presentar:', await presentarTodo(page));
+}
+
 export async function encenderTodo(page) {
   await page.evaluate(() => {
     for (const m of window.ctx.fragments.list.values()) m.object.visible = true;
@@ -105,7 +134,9 @@ export const TOMAS = {
   heroe_agente: {
     cuadros: 480,
     entorno: true,
-    preparar: async (page) => { await apagarCanerias(page); await lente(page, 36); },
+    // Hormigón realista (no los colores de ciclo): grano, manchas, marcas del
+    // moldaje y el nivel recién hormigonado más oscuro.
+    preparar: async (page) => { await apagarCanerias(page); await lente(page, 36); await realista(page); },
     terminar: encenderTodo,
     agente: {
       ...AGENTE,
@@ -147,7 +178,7 @@ export const TOMAS = {
   heroe_agente_vertical: {
     cuadros: 480,
     entorno: true,
-    preparar: async (page) => { await apagarCanerias(page); await lente(page, 50); },
+    preparar: async (page) => { await apagarCanerias(page); await lente(page, 50); await realista(page); },
     terminar: encenderTodo,
     agente: {
       ...AGENTE,
