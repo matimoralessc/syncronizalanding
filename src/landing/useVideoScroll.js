@@ -39,7 +39,9 @@ export function useVideoScroll({ src, srcMovil, alProgreso, reducido }) {
     // pantalla: una tablet horizontal tiene que ver la toma horizontal, no la
     // vertical recortada. Cuánta precisión pedirle al decodificador depende de
     // si es un teléfono (táctil): ahí cada búsqueda cuesta más.
-    const pantallaVertical = () => window.innerWidth <= 860 || window.innerHeight > window.innerWidth;
+    // El video vertical solo en pantallas verticales (o de teléfono): una ventana
+    // angosta pero apaisada recortaba el vertical y el agente salía gigante.
+    const pantallaVertical = () => window.innerWidth <= 600 || window.innerHeight > window.innerWidth;
     const esMovil = () => tactil || pantallaVertical();
     const limitar = (x) => Math.min(1, Math.max(0, x));
 

@@ -130,7 +130,7 @@ export default function Heroe({ reducido }) {
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-negro">
         {/* Movimiento reducido: ni video ni scrub. Se muestra la obra terminada. */}
         <picture>
-          <source media="(max-width: 860px), (orientation: portrait)" srcSet={reducido ? '/4d/heroe-final-movil.webp' : '/4d/heroe-poster-movil.webp'} />
+          <source media="(max-width: 600px), (orientation: portrait)" srcSet={reducido ? '/4d/heroe-final-movil.webp' : '/4d/heroe-poster-movil.webp'} />
           <img
             ref={posterRef}
             src={reducido ? '/4d/heroe-final.webp' : '/4d/heroe-poster.webp'}
