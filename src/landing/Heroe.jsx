@@ -93,7 +93,9 @@ export default function Heroe({ reducido }) {
       // bajar: el texto no compite con los muros grises y la obra "se prende".
       if (veloRef.current) veloRef.current.style.opacity = 0.55 * o;
     }
-    const tramos = [[0.13, 0.42], [0.42, 0.72]];
+    // Calzan con el video (heroe_agente): el agente en primer plano hasta ~30 %,
+    // después la torre levantándose.
+    const tramos = [[0.12, 0.3], [0.33, 0.7]];
     leyendasRef.current.forEach((el, k) => {
       if (!el) return;
       const o = etapa(p, tramos[k][0], tramos[k][1]);

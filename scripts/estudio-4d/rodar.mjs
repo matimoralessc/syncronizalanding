@@ -12,7 +12,10 @@ const toma = TOMAS[nombre];
 if (!toma) throw new Error(`no existe la toma ${nombre}`);
 const W = +ancho, H = +alto, P = +paso;
 const dir = `cuadros/${nombre}-${W}`;
-fs.rmSync(dir, { recursive: true, force: true });
+// SEGUIR=1 retoma una grabación cortada (la pestaña se cae a veces con la
+// calidad completa): se saltan los cuadros que ya están en disco.
+const seguir = !!process.env.SEGUIR;
+if (!seguir) fs.rmSync(dir, { recursive: true, force: true });
 fs.mkdirSync(dir, { recursive: true });
 
 const { page } = await E.conectar();
@@ -41,6 +44,8 @@ let n = 0;
 for (let i = 0; i < toma.cuadros; i += P) {
   // En bucle el último cuadro sería igual al primero: t va de 0 a (n-1)/n.
   const t = toma.cuadros === 1 ? 0 : toma.bucle ? i / toma.cuadros : i / (toma.cuadros - 1);
+  const archivo = `${dir}/${String(n).padStart(4, '0')}.png`;
+  if (seguir && fs.existsSync(archivo) && fs.existsSync(`${dir}/${String(n + 1).padStart(4, '0')}.png`)) { n++; continue; }
   const { pos, mira, dia, desfase } = toma.en(t);
   if (dia !== undefined && dia !== diaActual) { await E.fijarDia(page, dia); diaActual = dia; }
   await E.camara(page, pos, mira, desfase);
@@ -55,7 +60,7 @@ for (let i = 0; i < toma.cuadros; i += P) {
     gestoActual = clave;
   }
   await E.esperarQuieto(page, { quieto: 120 });
-  await E.cuadro(page, `${dir}/${String(n).padStart(4, '0')}.png`);
+  await E.cuadro(page, archivo);
   n++;
   if (n % 20 === 0) process.stdout.write(`${n} cuadros · ${((Date.now() - t0) / n).toFixed(0)} ms/cuadro\n`);
 }
