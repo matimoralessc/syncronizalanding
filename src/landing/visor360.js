@@ -62,13 +62,22 @@ export class Visor360 {
     return p;
   }
 
-  async mostrar(url, { yaw, comparar } = {}) {
+  /**
+   * `reflejar`: la foto se ve en espejo (los deptos «espejo» usan las fotos de
+   * su tipología reflejadas, como en la plataforma). Se refleja la esfera en z,
+   * que deja fijo el centro de la foto.
+   */
+  async mostrar(url, { yaw, comparar, reflejar = false } = {}) {
     const [a, b] = await Promise.all([this.textura(url), comparar ? this.textura(comparar) : null]);
+    this.esferaA.scale.z = this.esferaB.scale.z = reflejar ? -1 : 1;
     this.esferaA.material.map = a; this.esferaA.material.color.set(0xffffff); this.esferaA.material.needsUpdate = true;
     if (b) { this.esferaB.material.map = b; this.esferaB.material.color.set(0xffffff); this.esferaB.material.needsUpdate = true; }
     if (yaw !== undefined) { this.yaw = yaw; this.pitch = -0.05; this.vYaw = 0; }
     this.pedir();
   }
+
+  /** La cortina de comparar: dónde va el divisor (0..1) o null para una sola foto. */
+  cortina(x) { this.division = x; this.pedir(); }
 
   /** Para que otros (precarga de los vecinos) bajen sin mostrar. */
   precargar(url) { this.textura(url).catch(() => {}); }
