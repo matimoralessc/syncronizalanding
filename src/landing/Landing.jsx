@@ -6,6 +6,7 @@ import Herramientas4D from './Herramientas4D.jsx';
 import ControlObra from './ControlObra.jsx';
 import Terreno from './Terreno.jsx';
 import Agente from './Agente.jsx';
+import Syncroniza360 from './Syncroniza360.jsx';
 import PorQue from './PorQue.jsx';
 import Tutoriales from './Tutoriales.jsx';
 import { Prueba, FraseCentral, ComoFunciona, Contacto, Pie } from './Secciones.jsx';
@@ -42,6 +43,7 @@ export default function Landing() {
         <PruebaLastPlanner />
         <Herramientas4D />
         <Agente />
+        <Syncroniza360 />
         <Terreno />
         <FraseCentral />
         <PorQue />

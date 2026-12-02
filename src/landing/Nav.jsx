@@ -14,6 +14,7 @@ export const ENLACES = [
   { id: 'last-planner-demo', texto: 'Last Planner' },
   { id: 'herramientas', texto: 'Herramientas 4D' },
   { id: 'agente', texto: 'Agente' },
+  { id: 'syncroniza-360', texto: '360' },
   { id: 'terreno', texto: 'Terreno' },
 ];
 
