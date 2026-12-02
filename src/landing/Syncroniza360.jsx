@@ -289,8 +289,8 @@ export default function Syncroniza360() {
                 <>
                   <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-texto-3">{lugar.nombre} · {pl.nombre}{lugar.espejo ? ' espejo' : ''}{lugar.variante ? ` · ${lugar.variante}` : ''}</p>
                   <div ref={plantaRef} className="relative mt-3 overflow-hidden rounded-xl bg-white" style={{ aspectRatio: `${pl.ancho_m} / ${pl.alto_m}` }}>
-                    <img src={pl.plano} alt={`Planta del ${lugar.nombre}`} className="absolute inset-0 h-full w-full" draggable="false"
-                      style={lugar.espejo ? { transform: 'scaleX(-1)' } : undefined} />
+                    {/* Los espejo usan su planta reflejada con las etiquetas derechas (*-espejo.svg). */}
+                    <img src={lugar.espejo ? pl.plano.replace('.svg', '-espejo.svg') : pl.plano} alt={`Planta del ${lugar.nombre}`} className="absolute inset-0 h-full w-full" draggable="false" />
                     {p && (
                       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
                         <g transform={`translate(${p.x * 100} ${p.y * 100})`}>
