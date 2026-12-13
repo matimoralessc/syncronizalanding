@@ -59,12 +59,8 @@ export default function Contacto() {
   };
 
   return (
-    <section id="contacto" className="relative overflow-hidden bg-noche">
-      {/* Cierre: Panorámica terminada, tenue, detrás del formulario (la misma obra del héroe). */}
-      <img src="/4d/orbita-final-final.webp" alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-30" />
-      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#0A0F1A_0%,rgba(10,15,26,0.85)_45%,rgba(10,15,26,0.55)_100%)]" />
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-noche to-transparent" />
-      <div className="relative mx-auto grid max-w-6xl gap-14 px-5 py-24 sm:px-8 sm:py-28 lg:grid-cols-12">
+    <section id="contacto" className="bg-tinta">
+      <div className="mx-auto grid max-w-6xl gap-14 px-5 py-24 sm:px-8 sm:py-28 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Aparecer as="p" className="text-sm font-semibold uppercase tracking-[0.08em] text-[#8FB4F0]">Demostración</Aparecer>
           <Aparecer as="h2" retraso={60} className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-[2.6rem] sm:leading-[1.15]">
