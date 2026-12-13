@@ -15,6 +15,13 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Tema claro de la landing nueva (13-dic-2026, Matías: «claro y
+        // profesional»). Tinta casi negra con un toque azul, grises fríos y el
+        // azul del isotipo como acento; las tomas del producto van en marcos.
+        tinta: { DEFAULT: "#0B1220", 2: "#344054", 3: "#5B6576", 4: "#8A94A6" },
+        linea: "#E4E7EC",
+        niebla: "#F5F7FA",
+        marca: { DEFAULT: "#1B3F8F", hover: "#15336F", suave: "#EAF1FB" },
         negro: "#000000",
         carbon: "#181818",
         grafito: "#1F1F1F",

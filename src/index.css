@@ -6,13 +6,15 @@
 @tailwind utilities;
 
 @layer base {
+  /* Landing nueva en claro (13-dic-2026). Las páginas que heredan el diseño
+     oscuro (/tutoriales, /360) se envuelven en su propio fondo negro. */
   html {
     -webkit-tap-highlight-color: transparent;
-    background: #000;
+    background: #fff;
   }
 
   body {
-    @apply bg-negro text-texto font-sans antialiased;
+    @apply bg-white text-tinta font-sans antialiased;
     text-rendering: optimizeLegibility;
   }
 
@@ -24,10 +26,10 @@
   /* La nav flota a 24px del borde y mide 48: los anclajes caen debajo. */
   section[id] { scroll-margin-top: 96px; }
 
-  ::selection { background: #37B6FF; color: #000; }
+  ::selection { background: #CFE3FF; color: #0B1220; }
 
   /* Foco visible siempre, en el azul claro del isotipo. */
-  :focus-visible { outline: 2px solid #37B6FF; outline-offset: 2px; }
+  :focus-visible { outline: 2px solid #1B3F8F; outline-offset: 3px; }
 }
 
 @layer components {
@@ -140,4 +142,31 @@
 .agente-cae { animation: agente-cae 0.7s cubic-bezier(0.5, 0, 0.75, 0) both; }
 @media (prefers-reduced-motion: reduce) {
   .agente-progreso, .agente-demo, .agente-cae { animation: none; }
+}
+
+/* ─── Landing clara (13-dic-2026) ─────────────────────────────────────────
+   Una sola manera de moverse: lo que entra en pantalla sube 16px y aparece en
+   600ms. Nada se ata al scroll ni lo frena (la versión anterior lo hacía en el
+   héroe y era lo que más molestaba). */
+@layer components {
+  .aparecer {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition: opacity 600ms cubic-bezier(0.32, 0.72, 0, 1), transform 600ms cubic-bezier(0.32, 0.72, 0, 1);
+    transition-delay: var(--revelar-retraso, 0ms);
+  }
+  .aparecer.esta-dentro { opacity: 1; transform: none; }
+
+  .btn-primario {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-marca px-5 py-3 text-[15px] font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-marca-hover;
+  }
+  .btn-secundario {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-linea bg-white px-5 py-3 text-[15px] font-semibold text-tinta transition-colors duration-200 hover:border-tinta-4 hover:bg-niebla;
+  }
+  .sobretitulo { @apply text-sm font-semibold uppercase tracking-[0.08em] text-marca; }
+  .titulo-seccion { @apply text-3xl font-semibold tracking-tight text-tinta sm:text-[2.6rem] sm:leading-[1.15]; }
+  .bajada { @apply text-lg leading-relaxed text-tinta-3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aparecer, .aparecer.esta-dentro { opacity: 1; transform: none; transition: none; }
 }
