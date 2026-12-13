@@ -125,6 +125,79 @@ function Heroe() {
   );
 }
 
+// Por qué Syncroniza (13-dic, Matías: «deberíamos ser claros y decir qué
+// aportamos, por qué escoger Syncroniza»). Lo que cambia en la obra, fila por
+// fila, y lo que nos diferencia. Solo hechos del producto o con fuente: el
+// −12 % viene de la landing de Pedro; no se inventan dichos de clientes.
+const CAMBIO = [
+  ['Avance', 'Un porcentaje a ojo en una planilla, al cierre de mes.', 'Avance por elemento del modelo, reportado cada semana desde terreno.'],
+  ['Valor ganado', 'Se arma a mano, cuando alguien tiene tiempo.', 'SPI, CPI y atraso en días calculados solos en cada corte.'],
+  ['Costos', 'Facturas de iConstruye digitadas en otra planilla.', 'Facturas y órdenes de compra imputadas a su centro de costo.'],
+  ['Semana de obra', 'Compromisos de palabra, sin seguimiento.', 'Last Planner: responsable, fecha, PPC y causas de no cumplimiento.'],
+  ['Terreno', 'Fotos y guías perdidas en chats.', 'Cada foto y cada guía en su elemento y su piso.'],
+  ['Gerencia', 'Informes armados a mano para el comité.', 'El estado de cada obra, el mismo día, en el celular.'],
+];
+
+const DIFERENCIAS = [
+  { titulo: 'Valor ganado de verdad', texto: 'Se calcula con el avance medido en cada corte, anclado a su fecha. No copia la forma del programa: si la obra se atrasa, se ve esa semana.' },
+  { titulo: 'Usa lo que su obra ya tiene', texto: 'El programa de MS Project, los modelos de Revit y la cuenta de iConstruye. No hay que remodelar, reprogramar ni cambiar de proveedor.' },
+  { titulo: 'Terreno sin fricción', texto: 'El equipo reporta por WhatsApp, como ya lo hace. Sin aplicaciones nuevas ni capacitaciones largas en obra.' },
+  { titulo: 'Hecho en Chile, con obra en ejecución', texto: 'Desarrollado junto a una obra real: UF, estados de pago con retención, iConstruye y Last Planner, como se trabaja aquí.' },
+];
+
+function PorQue() {
+  return (
+    <section id="por-que" aria-labelledby="por-que-titulo" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
+      <div className="grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <Aparecer as="p" className="sobretitulo">Por qué Syncroniza</Aparecer>
+          <Aparecer as="h2" id="por-que-titulo" retraso={60} className="titulo-seccion mt-3">
+            Deje de enterarse al cierre de mes.
+          </Aparecer>
+          <Aparecer as="p" retraso={120} className="bajada mt-5">
+            La mayoría de las obras sabe que perdió plata cuando ya no hay nada que hacer. Syncroniza
+            pone el avance, el valor ganado y los costos sobre la mesa cada semana, con datos de terreno,
+            para decidir a tiempo.
+          </Aparecer>
+          <Aparecer retraso={180} className="mt-8 flex items-center gap-4 rounded-xl border border-linea bg-niebla px-5 py-4">
+            <span className="whitespace-nowrap text-3xl font-semibold tabular-nums text-[#15803D]">−12 %</span>
+            <span className="text-[15px] font-medium leading-snug text-tinta-2">promedio en sobrecostos de hormigón</span>
+          </Aparecer>
+        </div>
+        <Aparecer retraso={120} className="lg:col-span-7">
+          <div className="overflow-hidden rounded-2xl border border-linea bg-white">
+            <div className="hidden grid-cols-[9rem_1fr_1fr] border-b border-linea bg-niebla text-[13px] font-semibold uppercase tracking-[0.08em] sm:grid">
+              <span className="px-5 py-3 text-tinta-4">&nbsp;</span>
+              <span className="px-5 py-3 text-tinta-4">Hoy</span>
+              <span className="px-5 py-3 text-marca">Con Syncroniza</span>
+            </div>
+            <ul className="divide-y divide-linea">
+              {CAMBIO.map(([tema, hoy, con]) => (
+                <li key={tema} className="grid gap-1 px-5 py-4 sm:grid-cols-[9rem_1fr_1fr] sm:gap-0 sm:p-0">
+                  <span className="text-[15px] font-semibold text-tinta sm:px-5 sm:py-4">{tema}</span>
+                  <span className="text-[14.5px] leading-relaxed text-tinta-4 line-through decoration-tinta-4/40 sm:px-5 sm:py-4 sm:no-underline">{hoy}</span>
+                  <span className="flex gap-2 text-[14.5px] font-medium leading-relaxed text-tinta-2 sm:px-5 sm:py-4">
+                    <Check size={16} className="mt-[3px] shrink-0 text-marca" aria-hidden="true" />{con}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Aparecer>
+      </div>
+      <ul className="mt-16 grid gap-8 border-t border-linea pt-12 sm:grid-cols-2 lg:grid-cols-4">
+        {DIFERENCIAS.map((d, i) => (
+          <Aparecer as="li" key={d.titulo} retraso={i * 70}>
+            <span className="block h-1 w-10 rounded-full bg-marca" aria-hidden="true" />
+            <h3 className="mt-5 text-[17px] font-semibold text-tinta">{d.titulo}</h3>
+            <p className="mt-2 text-[15px] leading-relaxed text-tinta-3">{d.texto}</p>
+          </Aparecer>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 // Los cuatro procesos de la obra y lo que Syncroniza hace en cada uno (13-dic,
 // Matías: «piensa en lo que hacemos y ocupa eso»). Cada paso dice qué entra,
 // qué pasa y qué sale; los datos son los de Panorámica o los del producto.
@@ -228,7 +301,7 @@ function Bloque({ id, sobretitulo, titulo, bajada, puntos, tomas, cifra, inverti
         </Aparecer>
         {cifra && (
           <Aparecer retraso={180} className="mt-7 flex items-center gap-4 rounded-xl border border-linea bg-niebla px-5 py-4">
-            <span className="text-3xl font-semibold tabular-nums text-[#15803D]">{cifra.valor}</span>
+            <span className="whitespace-nowrap text-3xl font-semibold tabular-nums text-[#15803D]">{cifra.valor}</span>
             <span className="text-[15px] font-medium leading-snug text-tinta-2">{cifra.texto}</span>
           </Aparecer>
         )}
@@ -279,7 +352,6 @@ function ControlDeObra() {
             'Presupuesto, gastado y resultado proyectado por centro de costo, con facturas y órdenes de compra de iConstruye.',
             'Hormigón despachado versus colocado y terminaciones por unidad.',
           ]}
-          cifra={{ valor: '−12 %', texto: 'promedio en sobrecostos de hormigón' }}
           tomas={[
             { nombre: 'Curva S', video: '/co/curva-s.mp4', poster: '/co/curva-s.webp', direccion: 'syncronizaco.cl · Curva S' },
             { nombre: 'Costos', video: '/co/costos.mp4', poster: '/co/costos.webp', direccion: 'syncronizaco.cl · Costos' },
@@ -359,19 +431,21 @@ function Ademas() {
     <section aria-label="Además" className="border-t border-linea bg-niebla">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
         <Encabezado sobretitulo="Además" titulo="Todo lo que la obra necesita controlar." />
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {ADEMAS.map(({ icono: Icono, titulo, texto, enlace }, i) => (
-            <Aparecer as="li" key={titulo} retraso={(i % 3) * 60} className="rounded-xl border border-linea bg-white p-6">
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-marca-suave text-marca">
+            <Aparecer as="li" key={titulo} retraso={(i % 3) * 60} className="flex gap-4 rounded-xl border border-linea bg-white p-4 sm:block sm:p-6">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-marca-suave text-marca">
                 <Icono size={20} aria-hidden="true" />
               </span>
-              <h3 className="mt-4 text-[17px] font-semibold text-tinta">{titulo}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-tinta-3">{texto}</p>
-              {enlace && (
-                <a href={enlace.href} className="mt-3 inline-flex items-center gap-1 text-[15px] font-semibold text-marca hover:underline">
-                  {enlace.texto} <ArrowRight size={15} aria-hidden="true" />
-                </a>
-              )}
+              <div>
+                <h3 className="text-[16px] font-semibold text-tinta sm:mt-4 sm:text-[17px]">{titulo}</h3>
+                <p className="mt-1 text-[14.5px] leading-relaxed text-tinta-3 sm:mt-2 sm:text-[15px]">{texto}</p>
+                {enlace && (
+                  <a href={enlace.href} className="mt-2 inline-flex items-center gap-1 text-[15px] font-semibold text-marca hover:underline sm:mt-3">
+                    {enlace.texto} <ArrowRight size={15} aria-hidden="true" />
+                  </a>
+                )}
+              </div>
             </Aparecer>
           ))}
         </ul>
@@ -504,6 +578,7 @@ export default function Pagina() {
       <main id="contenido" tabIndex={-1} className="outline-none">
         <Heroe />
         <EnObra />
+        <PorQue />
         <Proceso />
         <MapaSuite />
         <ControlDeObra />

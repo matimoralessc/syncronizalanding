@@ -23,24 +23,29 @@ export function MapaSuite() {
         Programa, modelo, costos y terreno en la misma base de datos. Lo que pasa en la obra se refleja
         en el valor ganado el mismo día, sin consolidar planillas.
       </Encabezado>
-      <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-10 grid gap-3 sm:mt-14 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         {SERVICIOS.map(({ id, nombre, texto, icono: Icono, color }, i) => (
           <Aparecer as="li" key={id} retraso={(i % 3) * 70}>
             <a
               href={`#${id}`}
-              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-linea bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(16,24,40,0.3)]"
+              className="group relative flex h-full flex-row gap-4 overflow-hidden rounded-2xl border border-linea bg-white p-4 transition-all sm:flex-col sm:gap-0 sm:p-6 duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(16,24,40,0.3)]"
               style={{ '--c': color }}
             >
               {/* Un velo del color del servicio, que se enciende al pasar el mouse. */}
               <span aria-hidden="true" className="absolute inset-0 opacity-60 transition-opacity duration-300 group-hover:opacity-100" style={{ background: `radial-gradient(120% 90% at 100% 0%, ${color}1f 0%, transparent 60%)` }} />
-              <span className="relative flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-sm" style={{ background: color }}>
+              <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm sm:h-11 sm:w-11" style={{ background: color }}>
                 <Icono size={22} aria-hidden="true" />
               </span>
-              <h3 className="relative mt-5 text-lg font-semibold text-tinta">{nombre}</h3>
-              <p className="relative mt-1.5 flex-1 text-[15px] leading-relaxed text-tinta-3">{texto}</p>
-              <span className="relative mt-4 inline-flex items-center gap-1.5 text-[15px] font-semibold" style={{ color }}>
-                Ver en acción <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-              </span>
+              <div className="relative flex flex-1 flex-col">
+                <h3 className="flex items-center justify-between gap-2 text-[16px] font-semibold text-tinta sm:mt-5 sm:text-lg">
+                  {nombre}
+                  <ArrowRight size={16} className="shrink-0 sm:hidden" style={{ color }} aria-hidden="true" />
+                </h3>
+                <p className="mt-1 flex-1 text-[14.5px] leading-relaxed text-tinta-3 sm:mt-1.5 sm:text-[15px]">{texto}</p>
+                <span className="mt-4 hidden items-center gap-1.5 text-[15px] font-semibold sm:inline-flex" style={{ color }}>
+                  Ver en acción <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                </span>
+              </div>
             </a>
           </Aparecer>
         ))}
