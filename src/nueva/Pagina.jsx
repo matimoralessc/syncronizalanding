@@ -94,16 +94,16 @@ function Heroe() {
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-14 pt-32 sm:px-8 md:pb-24">
         <div className="max-w-[34rem]">
           <Aparecer as="p" className="text-[13px] font-semibold uppercase tracking-[0.14em] text-white/60">
-            Plataforma BIM 4D para constructoras
+            Valor ganado · Last Planner System · BIM 4D
           </Aparecer>
           <Aparecer as="h1" retraso={80} className="mt-5 text-[2.7rem] font-semibold leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-[4.6rem]">
-            Digitalizamos la construcción.
-            <span className="block text-white/55">Con valor ganado y Lean.</span>
+            Digitalizamos la obra,
+            <span className="block text-white/55">de terreno a gerencia.</span>
           </Aparecer>
           <Aparecer as="p" retraso={160} className="mt-7 text-lg leading-relaxed text-white/75">
-            Controlamos sus obras con valor ganado y Last Planner, sobre el modelo 4D y los datos reales
-            de terreno. Cada semana sabe cuánto avanzó, cuánto costó y dónde se está perdiendo plata,
-            antes del cierre.
+            El terreno reporta por WhatsApp. Syncroniza lo convierte en avance por elemento del modelo
+            4D, valor ganado con SPI y CPI, compromisos Last Planner y costos con iConstruye. Gerencia
+            ve el estado real de cada obra, cada semana, sin consolidar planillas.
           </Aparecer>
           <Aparecer retraso={240} className="mt-10 flex flex-col gap-3 sm:flex-row">
             <a href={IR_A_CONTACTO} className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3.5 text-[15px] font-semibold text-tinta transition-colors hover:bg-white/90">
@@ -124,6 +124,66 @@ function Heroe() {
     </section>
   );
 }
+
+// Los cuatro procesos de la obra y lo que Syncroniza hace en cada uno (13-dic,
+// Matías: «piensa en lo que hacemos y ocupa eso»). Cada paso dice qué entra,
+// qué pasa y qué sale; los datos son los de Panorámica o los del producto.
+const PROCESO = [
+  {
+    n: '01', proceso: 'Planificar', metodo: 'BIM 4D',
+    texto: 'El programa de MS Project y los modelos IFC se vinculan en el 4D. El visor propone los vínculos por ciclo de hormigonado y la obra se construye primero en el modelo.',
+    dato: 'Panorámica: 3.338 elementos en 195 partidas',
+  },
+  {
+    n: '02', proceso: 'Ejecutar', metodo: 'Terreno por WhatsApp',
+    texto: 'Fotos, audios y guías de despacho llegan por WhatsApp y quedan en el elemento y el piso que corresponde. Terreno no instala nada ni llena planillas.',
+    dato: 'Guías de hormigón leídas automáticamente',
+  },
+  {
+    n: '03', proceso: 'Controlar', metodo: 'Valor ganado',
+    texto: 'Cada corte semanal calcula valor planificado, ganado y costo real. SPI, CPI y atraso en días por obra; presupuesto, gastado y proyección por centro de costo.',
+    dato: 'Facturas y órdenes de compra desde iConstruye',
+  },
+  {
+    n: '04', proceso: 'Mejorar', metodo: 'Last Planner System',
+    texto: 'Compromisos con responsable y fecha, restricciones liberadas antes de que frenen la obra, PPC y causas de no cumplimiento en la reunión semanal.',
+    dato: 'Restricciones dictadas desde el chat',
+  },
+];
+
+function Proceso() {
+  return (
+    <section aria-labelledby="proceso-titulo" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
+      <div className="max-w-3xl">
+        <Aparecer as="p" className="sobretitulo">Cómo trabaja Syncroniza</Aparecer>
+        <Aparecer as="h2" id="proceso-titulo" retraso={60} className="titulo-seccion mt-3">
+          Los procesos de la obra, digitalizados de punta a punta.
+        </Aparecer>
+        <Aparecer as="p" retraso={120} className="bajada mt-5">
+          Hoy el avance vive en el WhatsApp del jefe de terreno, el programa en un archivo de MS Project y
+          los costos en otra planilla. Syncroniza los une: un mismo dato entra una vez en terreno y llega
+          al 4D, a la Curva S, a los costos y a la reunión semanal.
+        </Aparecer>
+      </div>
+      <ol className="relative mt-16 grid gap-px overflow-hidden rounded-2xl border border-linea bg-linea md:grid-cols-2 lg:grid-cols-4">
+        {PROCESO.map((p, i) => (
+          <Aparecer as="li" key={p.n} retraso={i * 90} className="flex flex-col bg-white p-7">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-semibold tabular-nums text-marca">{p.n}</span>
+              <span className="rounded-full bg-marca-suave px-2.5 py-1 text-xs font-semibold text-marca">{p.metodo}</span>
+            </div>
+            <h3 className="mt-6 text-2xl font-semibold tracking-tight text-tinta">{p.proceso}</h3>
+            <p className="mt-3 flex-1 text-[15px] leading-relaxed text-tinta-3">{p.texto}</p>
+            <p className="mt-6 flex items-start gap-2 border-t border-linea pt-4 text-sm font-medium text-tinta-2">
+              <Check size={16} className="mt-[2px] shrink-0 text-marca" aria-hidden="true" />{p.dato}
+            </p>
+          </Aparecer>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 
 function EnObra() {
   return (
@@ -213,7 +273,7 @@ function ControlDeObra() {
           id="plataforma"
           sobretitulo="Valor ganado"
           titulo="Sepa cada semana si la obra gana o pierde plata."
-          bajada="Avance programado, avance real y costo real sobre el mismo eje. SPI y CPI calculados con cada corte semanal, no al cierre del mes."
+          bajada="El valor ganado se construye con el avance que reporta terreno en cada corte semanal, no con porcentajes a ojo. Valor planificado, valor ganado y costo real sobre el mismo eje: el desvío aparece semanas antes del cierre."
           puntos={[
             'Curva S, SPI, CPI y atraso en días, calculados desde el programa de la obra.',
             'Presupuesto, gastado y resultado proyectado por centro de costo, con facturas y órdenes de compra de iConstruye.',
@@ -403,6 +463,7 @@ export default function Pagina() {
       <main id="contenido" tabIndex={-1} className="outline-none">
         <Heroe />
         <EnObra />
+        <Proceso />
         <MapaSuite />
         <ControlDeObra />
         <Giro4D />
