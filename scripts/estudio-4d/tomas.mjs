@@ -291,6 +291,30 @@ export const TOMAS = {
     },
   },
 
+  // Fondo en bucle para la banda del 4D y el contacto (13-dic-2026): Panorámica
+  // terminada en modo realista, un giro completo lento. Igual que `ciclos`, el
+  // último cuadro no se graba y el video empalma sin salto.
+  orbita_final: {
+    cuadros: 600,
+    bucle: true,
+    entorno: true,
+    preparar: async (page) => {
+      await apagarCanerias(page);
+      await realista(page);
+      const { aspecto } = await import('./estudio.mjs');
+      await aspecto(page, 'data-realista', true);
+      await aspecto(page, 'data-agua', false);
+      // La laguna que se ve detrás es real (agua del mapa del barrio): queda.
+      await lente(page, 32);
+      await page.waitForTimeout(5000);
+    },
+    terminar: encenderTodo,
+    en(t) {
+      const mira = [CENTRO[0], 8, CENTRO[2]];
+      return { pos: orbita(120 + 360 * t, 17, 150, mira), mira, dia: 225 };
+    },
+  },
+
   // El visor tal cual, con el programa a la vista: el deslizador avanza y el
   // modelo y el Gantt se mueven juntos. Para los cortos ("esto es el producto").
   ui: {

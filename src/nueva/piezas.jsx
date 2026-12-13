@@ -109,3 +109,27 @@ export function Video({ src, poster, etiqueta, ancho = 1280, alto = 720 }) {
 }
 
 export const IR_A_CONTACTO = '#contacto';
+
+// Fondo de video a sangre (sección completa): bucle sin sonido que se baja y
+// corre solo cuando la sección entra en pantalla. Con «reducir movimiento»
+// queda el póster. El teléfono recibe su recorte vertical.
+export function FondoVideo({ src, srcMovil, poster, className = '' }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (v.preload === 'none') { v.preload = 'auto'; v.load(); } v.play().catch(() => {}); }
+      else v.pause();
+    }, { rootMargin: '200px 0px' });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <video ref={ref} aria-hidden="true" muted loop playsInline preload="none" poster={poster}
+      className={`absolute inset-0 h-full w-full object-cover ${className}`}>
+      {srcMovil && <source src={srcMovil} type="video/mp4" media="(max-width: 767px)" />}
+      <source src={src} type="video/mp4" />
+    </video>
+  );
+}

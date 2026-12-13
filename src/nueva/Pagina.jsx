@@ -3,7 +3,7 @@ import {
   ArrowRight, Check, ChevronDown, ClipboardCheck, FileText, Gauge,
   Mail, PlayCircle, ShieldCheck, Smartphone,
 } from 'lucide-react';
-import { Aparecer, Encabezado, Marco, Video, IR_A_CONTACTO } from './piezas.jsx';
+import { Aparecer, Encabezado, FondoVideo, Marco, Video, IR_A_CONTACTO } from './piezas.jsx';
 import Terreno from './Terreno.jsx';
 import Contacto from './Contacto.jsx';
 import { MapaSuite, Bandas } from './Suite.jsx';
@@ -361,6 +361,31 @@ function Pie() {
   );
 }
 
+// Pausa de cine antes de las bandas: Panorámica terminada girando en el 4D, a
+// sangre. Es la misma obra del héroe, ahora completa y desde todos los lados.
+function Giro4D() {
+  return (
+    <section aria-labelledby="giro-titulo" className="relative flex min-h-[78svh] items-end overflow-hidden bg-[#0B1220] text-white">
+      <FondoVideo src="/4d/orbita-final.mp4" srcMovil="/4d/orbita-final-movil.mp4" poster="/4d/orbita-final-final.webp" />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0B1220] via-[#0B1220]/35 to-transparent" />
+      <div className="relative mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8 sm:pb-20">
+        <Aparecer as="p" className="text-sm font-semibold uppercase tracking-[0.08em] text-white/70">Modelo 4D · Obra Panorámica</Aparecer>
+        <Aparecer as="h2" id="giro-titulo" retraso={60} className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.1]">
+          Cada elemento del modelo, ligado a su tarea del programa.
+        </Aparecer>
+        <Aparecer as="p" retraso={120} className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">
+          3.338 elementos IFC de 9 modelos, vinculados a las 1.767 tareas del programa de la obra.
+        </Aparecer>
+        <Aparecer retraso={180} className="mt-8">
+          <a href="#herramientas" className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-5 py-3 text-[15px] font-medium backdrop-blur transition-colors hover:bg-white/20">
+            Ver las herramientas del 4D <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </a>
+        </Aparecer>
+      </div>
+    </section>
+  );
+}
+
 export default function Pagina() {
   return (
     <>
@@ -371,6 +396,7 @@ export default function Pagina() {
         <EnObra />
         <MapaSuite />
         <ControlDeObra />
+        <Giro4D />
         <Bandas />
         <Ademas />
         <Implementacion />
