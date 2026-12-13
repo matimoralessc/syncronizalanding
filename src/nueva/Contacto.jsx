@@ -64,7 +64,7 @@ export default function Contacto() {
         <div className="lg:col-span-5">
           <Aparecer as="p" className="text-sm font-semibold uppercase tracking-[0.08em] text-[#8FB4F0]">Demostración</Aparecer>
           <Aparecer as="h2" retraso={60} className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-[2.6rem] sm:leading-[1.15]">
-            Veamos su obra en Syncroniza.
+            Digitalicemos su próxima obra.
           </Aparecer>
           <Aparecer as="p" retraso={120} className="mt-5 text-lg leading-relaxed text-[#B8C1D1]">
             Una sesión de 30 minutos con una obra real en pantalla: avance, costos, Last Planner y

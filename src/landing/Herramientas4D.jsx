@@ -38,7 +38,7 @@ export default function Herramientas4D() {
       <div className="mx-auto max-w-7xl px-5 py-24 sm:px-12 sm:py-28">
         <Revelar as="p" className="text-[13px] font-semibold uppercase tracking-[0.14em] text-iso-sky">Syncroniza 4D · Obra Panorámica</Revelar>
         <Revelar as="h2" retraso={80} className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
-          Herramientas del visor, sobre una obra en ejecución.
+          El programa, construido antes en el modelo.
         </Revelar>
         <Revelar as="p" retraso={140} className="mt-5 max-w-2xl text-lg leading-relaxed text-white/60">
           Registros del visor con el programa, el modelo y los datos de Panorámica.

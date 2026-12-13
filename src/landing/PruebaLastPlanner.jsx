@@ -122,7 +122,7 @@ export default function PruebaLastPlanner() {
         <div className="min-w-0 lg:col-span-4">
           <Revelar as="p" className="text-[13px] font-semibold uppercase tracking-[0.14em] text-iso-sky">Last Planner System</Revelar>
           <Revelar as="h2" retraso={80} className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
-            El plan de la semana, cumplido o explicado.
+            Lean en serio: cada compromiso, cumplido o explicado.
           </Revelar>
           <Revelar as="p" retraso={140} className="mt-5 text-lg leading-relaxed text-white/60">
             PPC semana a semana contra la meta y las causas de no cumplimiento de toda la obra. Las restricciones se

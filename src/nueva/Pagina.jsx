@@ -37,20 +37,20 @@ function Nav() {
     window.addEventListener('scroll', alMover, { passive: true });
     return () => window.removeEventListener('scroll', alMover);
   }, []);
-  const enlace = abajo ? 'text-bruma hover:text-white' : 'text-white/80 hover:text-white';
+  const enlace = abajo ? 'text-tinta-2 hover:text-tinta' : 'text-white/80 hover:text-white';
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${abajo ? 'border-white/[0.08] bg-noche/80 backdrop-blur-md' : 'border-transparent bg-gradient-to-b from-black/45 to-transparent'}`}>
+    <header className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${abajo ? 'border-linea bg-white/90 backdrop-blur-md' : 'border-transparent bg-gradient-to-b from-black/45 to-transparent'}`}>
       <nav aria-label="Principal" className="mx-auto flex h-16 max-w-7xl items-center gap-8 px-5 sm:px-8">
         <a href="#inicio" className="flex items-center gap-2.5" aria-label="Syncroniza, volver al inicio">
           <img src="/syncroniza-isotipo.png" alt="" width={28} height={28} className="h-7 w-7" />
-          <span className={`text-[17px] font-semibold tracking-tight transition-colors text-white`}>Syncroniza</span>
+          <span className={`text-[17px] font-semibold tracking-tight transition-colors ${abajo ? 'text-tinta' : 'text-white'}`}>Syncroniza</span>
         </a>
         <ul className="hidden items-center gap-6 text-[15px] lg:flex">
           {[['#plataforma', 'Control de obra'], ['#herramientas', '4D'], ['#agente', 'Agente'], ['#syncroniza-360', '360°'], ['#implementacion', 'Implementación']].map(([h, t]) => (
             <li key={h}><a className={`transition-colors ${enlace}`} href={h}>{t}</a></li>
           ))}
         </ul>
-        <a href={IR_A_CONTACTO} className={`ml-auto inline-flex items-center whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold transition-colors bg-white text-tinta hover:bg-white/90`}>
+        <a href={IR_A_CONTACTO} className={`ml-auto inline-flex items-center whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${abajo ? 'bg-marca text-white hover:bg-marca-hover' : 'bg-white text-tinta hover:bg-white/90'}`}>
           <span className="sm:hidden">Demostración</span><span className="hidden sm:inline">Solicitar demostración</span>
         </a>
       </nav>
@@ -58,11 +58,6 @@ function Nav() {
   );
 }
 
-// Héroe a pantalla completa sobre el 4D real de Panorámica, grabado cuadro a
-// cuadro en calidad de presentación (scripts/estudio-4d, toma fondo_heroe). El
-// video corre UNA vez y se queda en el edificio terminado: en bucle saltaría
-// de la obra lista al terreno vacío. Con «reducir movimiento» queda la foto
-// final. El scroll es libre: nada se ata a la rueda del mouse.
 // El héroe, segunda vuelta (13-dic-2026). Matías sobre la primera: «la primera
 // parte no me gusta nada». Abría con el terreno vacío bajo un cielo gris y el
 // título encima de la obra. Ahora es cine: Panorámica ya levantada, desde el
@@ -99,15 +94,16 @@ function Heroe() {
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-14 pt-32 sm:px-8 md:pb-24">
         <div className="max-w-[34rem]">
           <Aparecer as="p" className="text-[13px] font-semibold uppercase tracking-[0.14em] text-white/60">
-            Planificación 4D y control de obra
+            Plataforma BIM 4D para constructoras
           </Aparecer>
           <Aparecer as="h1" retraso={80} className="mt-5 text-[2.7rem] font-semibold leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-[4.6rem]">
-            Su obra, antes de construirla.
-            <span className="block text-white/55">Y mientras la construye.</span>
+            Digitalizamos la construcción.
+            <span className="block text-white/55">Con valor ganado y Lean.</span>
           </Aparecer>
           <Aparecer as="p" retraso={160} className="mt-7 text-lg leading-relaxed text-white/75">
-            Modelo 4D, Curva S, costos con iConstruye, Last Planner y reporte de terreno por WhatsApp,
-            sobre los mismos datos de la obra.
+            Controlamos sus obras con valor ganado y Last Planner, sobre el modelo 4D y los datos reales
+            de terreno. Cada semana sabe cuánto avanzó, cuánto costó y dónde se está perdiendo plata,
+            antes del cierre.
           </Aparecer>
           <Aparecer retraso={240} className="mt-10 flex flex-col gap-3 sm:flex-row">
             <a href={IR_A_CONTACTO} className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3.5 text-[15px] font-semibold text-tinta transition-colors hover:bg-white/90">
@@ -131,18 +127,18 @@ function Heroe() {
 
 function EnObra() {
   return (
-    <section aria-label="En obra hoy" className="border-y border-white/[0.08] bg-noche-2">
+    <section aria-label="En obra hoy" className="border-y border-linea bg-niebla">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-12">
         <Aparecer className="lg:col-span-4">
-          <p className="text-sm font-semibold text-bruma-2">En obra hoy</p>
-          <img src="/logo-inspira.png" alt="Constructora Inspira" width={900} height={212} className="mt-3 h-8 w-auto brightness-0 invert" />
-          <p className="mt-3 text-[15px] text-bruma-2">Obra Panorámica, cargada completa en Syncroniza.</p>
+          <p className="text-sm font-semibold text-tinta-3">En obra hoy</p>
+          <img src="/logo-inspira.png" alt="Constructora Inspira" width={900} height={212} className="mt-3 h-8 w-auto" />
+          <p className="mt-3 text-[15px] text-tinta-3">Obra Panorámica, cargada completa en Syncroniza.</p>
         </Aparecer>
         <dl className="grid grid-cols-2 gap-6 sm:grid-cols-4 lg:col-span-8">
           {PANORAMICA.map((d, i) => (
             <Aparecer key={d.t} retraso={i * 60}>
-              <dd className="text-3xl font-semibold tabular-nums tracking-tight text-white">{d.n}</dd>
-              <dt className="mt-1 text-sm text-bruma-2">{d.t}</dt>
+              <dd className="text-3xl font-semibold tabular-nums tracking-tight text-tinta">{d.n}</dd>
+              <dt className="mt-1 text-sm text-tinta-3">{d.t}</dt>
             </Aparecer>
           ))}
         </dl>
@@ -160,20 +156,20 @@ function Bloque({ id, sobretitulo, titulo, bajada, puntos, tomas, cifra, inverti
     <div id={id} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
       <div className={`lg:col-span-5 ${invertido ? 'lg:order-2' : ''}`}>
         <Aparecer as="p" className="sobretitulo">{sobretitulo}</Aparecer>
-        <Aparecer as="h3" retraso={60} className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-[2rem] sm:leading-tight">{titulo}</Aparecer>
-        <Aparecer as="p" retraso={100} className="mt-4 text-[17px] leading-relaxed text-bruma-2">{bajada}</Aparecer>
+        <Aparecer as="h3" retraso={60} className="mt-3 text-2xl font-semibold tracking-tight text-tinta sm:text-[2rem] sm:leading-tight">{titulo}</Aparecer>
+        <Aparecer as="p" retraso={100} className="mt-4 text-[17px] leading-relaxed text-tinta-3">{bajada}</Aparecer>
         <Aparecer as="ul" retraso={140} className="mt-6 space-y-3">
           {puntos.map((p) => (
-            <li key={p} className="flex gap-3 text-[15px] leading-relaxed text-bruma">
-              <Check size={18} className="mt-[3px] shrink-0 text-cielo" aria-hidden="true" />
+            <li key={p} className="flex gap-3 text-[15px] leading-relaxed text-tinta-2">
+              <Check size={18} className="mt-[3px] shrink-0 text-marca" aria-hidden="true" />
               <span>{p}</span>
             </li>
           ))}
         </Aparecer>
         {cifra && (
-          <Aparecer retraso={180} className="mt-7 flex items-center gap-4 rounded-xl border border-white/[0.08] bg-noche-2 px-5 py-4">
+          <Aparecer retraso={180} className="mt-7 flex items-center gap-4 rounded-xl border border-linea bg-niebla px-5 py-4">
             <span className="text-3xl font-semibold tabular-nums text-[#15803D]">{cifra.valor}</span>
-            <span className="text-[15px] font-medium leading-snug text-bruma">{cifra.texto}</span>
+            <span className="text-[15px] font-medium leading-snug text-tinta-2">{cifra.texto}</span>
           </Aparecer>
         )}
       </div>
@@ -189,7 +185,7 @@ function Bloque({ id, sobretitulo, titulo, bajada, puntos, tomas, cifra, inverti
                     type="button"
                     aria-selected={i === activa}
                     onClick={() => setActiva(i)}
-                    className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${i === activa ? 'bg-white text-tinta' : 'bg-white/[0.06] text-bruma hover:bg-white/10'}`}
+                    className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${i === activa ? 'bg-tinta text-white' : 'bg-niebla text-tinta-2 hover:bg-linea'}`}
                   >
                     {t.nombre}
                   </button>
@@ -211,13 +207,13 @@ function Bloque({ id, sobretitulo, titulo, bajada, puntos, tomas, cifra, inverti
 // servicios interactivos vienen después, cada uno en su banda de color.
 function ControlDeObra() {
   return (
-    <section className="border-t border-white/[0.08] bg-noche-2">
+    <section className="border-t border-linea bg-niebla">
       <div className="mx-auto max-w-6xl space-y-24 px-5 py-24 sm:space-y-28 sm:px-8 sm:py-28">
         <Bloque
           id="plataforma"
-          sobretitulo="Control de obra"
-          titulo="Sepa dónde gana y dónde pierde, antes del cierre."
-          bajada="Avance programado, real, estados de pago y costo real sobre el mismo eje, actualizado con cada corte semanal."
+          sobretitulo="Valor ganado"
+          titulo="Sepa cada semana si la obra gana o pierde plata."
+          bajada="Avance programado, avance real y costo real sobre el mismo eje. SPI y CPI calculados con cada corte semanal, no al cierre del mes."
           puntos={[
             'Curva S, SPI, CPI y atraso en días, calculados desde el programa de la obra.',
             'Presupuesto, gastado y resultado proyectado por centro de costo, con facturas y órdenes de compra de iConstruye.',
@@ -235,8 +231,8 @@ function ControlDeObra() {
         <Bloque
           id="terreno"
           invertido
-          sobretitulo="Terreno por WhatsApp"
-          titulo="El terreno reporta como siempre. La plataforma se actualiza sola."
+          sobretitulo="Terreno digital"
+          titulo="Sin planillas ni papeles: el terreno reporta por WhatsApp."
           bajada="Fotografías, audios y guías de despacho llegan por WhatsApp y alimentan el avance real, sin instalar nada en terreno."
           puntos={[
             'Fotografías clasificadas por elemento y ubicación.',
@@ -261,19 +257,19 @@ const ADEMAS = [
 
 function Ademas() {
   return (
-    <section aria-label="Además" className="border-t border-white/[0.08] bg-noche-2">
+    <section aria-label="Además" className="border-t border-linea bg-niebla">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
-        <Encabezado sobretitulo="Además" titulo="Lo que completa el control de la obra." />
+        <Encabezado sobretitulo="Además" titulo="Todo lo que la obra necesita controlar." />
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {ADEMAS.map(({ icono: Icono, titulo, texto, enlace }, i) => (
-            <Aparecer as="li" key={titulo} retraso={(i % 3) * 60} className="rounded-xl border border-white/[0.08] bg-white/[0.03]/[0.03] p-6">
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-cielo/10 text-cielo">
+            <Aparecer as="li" key={titulo} retraso={(i % 3) * 60} className="rounded-xl border border-linea bg-white p-6">
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-marca-suave text-marca">
                 <Icono size={20} aria-hidden="true" />
               </span>
-              <h3 className="mt-4 text-[17px] font-semibold text-white">{titulo}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-bruma-2">{texto}</p>
+              <h3 className="mt-4 text-[17px] font-semibold text-tinta">{titulo}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-tinta-3">{texto}</p>
               {enlace && (
-                <a href={enlace.href} className="mt-3 inline-flex items-center gap-1 text-[15px] font-semibold text-cielo hover:underline">
+                <a href={enlace.href} className="mt-3 inline-flex items-center gap-1 text-[15px] font-semibold text-marca hover:underline">
                   {enlace.texto} <ArrowRight size={15} aria-hidden="true" />
                 </a>
               )}
@@ -302,19 +298,19 @@ function Implementacion() {
           </Encabezado>
           <Aparecer as="ul" retraso={160} className="mt-8 space-y-3">
             {['Piloto acotado a una obra.', 'Implementación por módulo.', 'Desarrollado en Chile, sobre Last Planner System y MS Project.'].map((t) => (
-              <li key={t} className="flex gap-3 text-[15px] text-bruma">
-                <Check size={18} className="mt-[2px] shrink-0 text-cielo" aria-hidden="true" />{t}
+              <li key={t} className="flex gap-3 text-[15px] text-tinta-2">
+                <Check size={18} className="mt-[2px] shrink-0 text-marca" aria-hidden="true" />{t}
               </li>
             ))}
           </Aparecer>
         </div>
         <ol className="space-y-4 lg:col-span-7">
           {PASOS.map((p, i) => (
-            <Aparecer as="li" key={p.titulo} retraso={i * 80} className="flex gap-5 rounded-xl border border-white/[0.08] p-6">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[15px] font-semibold text-tinta">{i + 1}</span>
+            <Aparecer as="li" key={p.titulo} retraso={i * 80} className="flex gap-5 rounded-xl border border-linea p-6">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-tinta text-[15px] font-semibold text-white">{i + 1}</span>
               <div>
-                <h3 className="text-[17px] font-semibold text-white">{p.titulo}</h3>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-bruma-2">{p.texto}</p>
+                <h3 className="text-[17px] font-semibold text-tinta">{p.titulo}</h3>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-tinta-3">{p.texto}</p>
               </div>
             </Aparecer>
           ))}
@@ -335,17 +331,17 @@ const PREGUNTAS = [
 
 function Preguntas() {
   return (
-    <section id="preguntas" className="border-t border-white/[0.08] bg-noche-2">
+    <section id="preguntas" className="border-t border-linea bg-niebla">
       <div className="mx-auto max-w-3xl px-5 py-24 sm:px-8 sm:py-28">
-        <Encabezado centrado sobretitulo="Preguntas frecuentes" titulo="Lo que suelen preguntar antes de partir." />
-        <div className="mt-12 divide-y divide-white/[0.08] rounded-xl border border-white/[0.08] bg-white/[0.03]">
+        <Encabezado centrado sobretitulo="Preguntas frecuentes" titulo="Antes de partir." />
+        <div className="mt-12 divide-y divide-linea rounded-xl border border-linea bg-white">
           {PREGUNTAS.map(([p, r]) => (
             <details key={p} className="group px-6 py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[16px] font-semibold text-white [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[16px] font-semibold text-tinta [&::-webkit-details-marker]:hidden">
                 {p}
-                <ChevronDown size={18} className="shrink-0 text-bruma-3 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+                <ChevronDown size={18} className="shrink-0 text-tinta-4 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
               </summary>
-              <p className="mt-3 text-[15px] leading-relaxed text-bruma-2">{r}</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-tinta-3">{r}</p>
             </details>
           ))}
         </div>
@@ -356,17 +352,17 @@ function Preguntas() {
 
 function Pie() {
   return (
-    <footer className="border-t border-white/[0.08]">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 text-[15px] text-bruma-2 sm:flex-row sm:items-center sm:px-8">
+    <footer className="border-t border-linea">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 text-[15px] text-tinta-3 sm:flex-row sm:items-center sm:px-8">
         <a href="#inicio" className="flex items-center gap-2.5" aria-label="Syncroniza, volver al inicio">
           <img src="/syncroniza-isotipo.png" alt="" width={24} height={24} className="h-6 w-6" />
-          <span className="font-semibold text-white">Syncroniza</span>
+          <span className="font-semibold text-tinta">Syncroniza</span>
         </a>
         <nav aria-label="Pie" className="flex flex-wrap gap-x-6 gap-y-2 sm:ml-8">
-          <a className="hover:text-white" href="#producto">Producto</a>
-          <a className="hover:text-white" href="/tutoriales">Tutoriales</a>
-          <a className="hover:text-white" href="#syncroniza-360">Recorrido 360°</a>
-          <a className="inline-flex items-center gap-1.5 hover:text-white" href="mailto:contacto@syncroniza.cl"><Mail size={15} aria-hidden="true" />contacto@syncroniza.cl</a>
+          <a className="hover:text-tinta" href="#producto">Producto</a>
+          <a className="hover:text-tinta" href="/tutoriales">Tutoriales</a>
+          <a className="hover:text-tinta" href="#syncroniza-360">Recorrido 360°</a>
+          <a className="inline-flex items-center gap-1.5 hover:text-tinta" href="mailto:contacto@syncroniza.cl"><Mail size={15} aria-hidden="true" />contacto@syncroniza.cl</a>
         </nav>
         <p className="sm:ml-auto">Santiago, Chile · © 2026 Syncroniza</p>
       </div>
@@ -382,9 +378,9 @@ function Giro4D() {
       <FondoVideo src="/4d/orbita-final.mp4" srcMovil="/4d/orbita-final-movil.mp4" poster="/4d/orbita-final-final.webp" />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0B1220] via-[#0B1220]/35 to-transparent" />
       <div className="relative mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8 sm:pb-20">
-        <Aparecer as="p" className="text-sm font-semibold uppercase tracking-[0.08em] text-white/70">Modelo 4D · Obra Panorámica</Aparecer>
+        <Aparecer as="p" className="text-sm font-semibold uppercase tracking-[0.08em] text-white/70">BIM 4D · Obra Panorámica</Aparecer>
         <Aparecer as="h2" id="giro-titulo" retraso={60} className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.1]">
-          Cada elemento del modelo, ligado a su tarea del programa.
+          Cada pieza del edificio, ligada a su fecha.
         </Aparecer>
         <Aparecer as="p" retraso={120} className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">
           3.338 elementos IFC de 9 modelos, vinculados a las 1.767 tareas del programa de la obra.
