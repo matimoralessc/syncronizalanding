@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight, Check, ChevronDown, ClipboardCheck, FileText, Gauge,
   Mail, PlayCircle, ShieldCheck, Smartphone,
@@ -28,70 +28,89 @@ const PANORAMICA = [
   { n: '84', t: 'semanas de programa' },
 ];
 
+// La barra va transparente sobre el video del héroe y se vuelve blanca al bajar.
 function Nav() {
-  const [conSombra, setConSombra] = useState(false);
+  const [abajo, setAbajo] = useState(false);
   useEffect(() => {
-    const alMover = () => setConSombra(window.scrollY > 8);
+    const alMover = () => setAbajo(window.scrollY > window.innerHeight * 0.6);
     alMover();
     window.addEventListener('scroll', alMover, { passive: true });
     return () => window.removeEventListener('scroll', alMover);
   }, []);
+  const enlace = abajo ? 'text-tinta-2 hover:text-tinta' : 'text-white/80 hover:text-white';
   return (
-    <header className={`sticky top-0 z-40 border-b bg-white/85 backdrop-blur-md transition-colors duration-200 ${conSombra ? 'border-linea' : 'border-transparent'}`}>
-      <nav aria-label="Principal" className="mx-auto flex h-16 max-w-6xl items-center gap-8 px-5 sm:px-8">
+    <header className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${abajo ? 'border-linea bg-white/90 backdrop-blur-md' : 'border-transparent bg-gradient-to-b from-black/45 to-transparent'}`}>
+      <nav aria-label="Principal" className="mx-auto flex h-16 max-w-7xl items-center gap-8 px-5 sm:px-8">
         <a href="#inicio" className="flex items-center gap-2.5" aria-label="Syncroniza, volver al inicio">
           <img src="/syncroniza-isotipo.png" alt="" width={28} height={28} className="h-7 w-7" />
-          <span className="text-[17px] font-semibold tracking-tight text-tinta">Syncroniza</span>
+          <span className={`text-[17px] font-semibold tracking-tight transition-colors ${abajo ? 'text-tinta' : 'text-white'}`}>Syncroniza</span>
         </a>
-        <ul className="hidden items-center gap-6 text-[15px] text-tinta-2 lg:flex">
-          <li><a className="transition-colors hover:text-tinta" href="#plataforma">Control de obra</a></li>
-          <li><a className="transition-colors hover:text-tinta" href="#herramientas">4D</a></li>
-          <li><a className="transition-colors hover:text-tinta" href="#agente">Agente</a></li>
-          <li><a className="transition-colors hover:text-tinta" href="#syncroniza-360">360°</a></li>
-          <li><a className="transition-colors hover:text-tinta" href="#implementacion">Implementación</a></li>
+        <ul className="hidden items-center gap-6 text-[15px] lg:flex">
+          {[['#plataforma', 'Control de obra'], ['#herramientas', '4D'], ['#agente', 'Agente'], ['#syncroniza-360', '360°'], ['#implementacion', 'Implementación']].map(([h, t]) => (
+            <li key={h}><a className={`transition-colors ${enlace}`} href={h}>{t}</a></li>
+          ))}
         </ul>
-        <a href={IR_A_CONTACTO} className="btn-primario ml-auto whitespace-nowrap !px-4 !py-2 text-sm"><span className="sm:hidden">Demostración</span><span className="hidden sm:inline">Solicitar demostración</span></a>
+        <a href={IR_A_CONTACTO} className={`ml-auto inline-flex items-center whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${abajo ? 'bg-marca text-white hover:bg-marca-hover' : 'bg-white text-tinta hover:bg-white/90'}`}>
+          <span className="sm:hidden">Demostración</span><span className="hidden sm:inline">Solicitar demostración</span>
+        </a>
       </nav>
     </header>
   );
 }
 
+// Héroe a pantalla completa sobre el 4D real de Panorámica, grabado cuadro a
+// cuadro en calidad de presentación (scripts/estudio-4d, toma fondo_heroe). El
+// video corre UNA vez y se queda en el edificio terminado: en bucle saltaría
+// de la obra lista al terreno vacío. Con «reducir movimiento» queda la foto
+// final. El scroll es libre: nada se ata a la rueda del mouse.
 function Heroe() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+  }, []);
   return (
-    <section id="inicio" className="relative overflow-hidden">
-      {/* Un velo azul muy suave arriba: da profundidad sin competir con el producto. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(60%_60%_at_50%_0%,#EAF1FB_0%,rgba(255,255,255,0)_100%)]" />
-      <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-14 sm:px-8 sm:pt-20">
-        <div className="mx-auto max-w-4xl text-center">
-          <Aparecer as="p" className="sobretitulo">Control de obra para constructoras</Aparecer>
-          <Aparecer as="h1" retraso={60} className="mt-4 text-4xl font-semibold tracking-tight text-tinta sm:text-[3.4rem] sm:leading-[1.08]">
-            Programa, costos y terreno de su obra, <span className="bg-gradient-to-r from-marca via-[#2563EB] to-[#0EA5E9] bg-clip-text text-transparent">en una sola plataforma.</span>
+    <section id="inicio" className="relative flex min-h-[100svh] items-end overflow-hidden bg-[#0B1220] text-white">
+      <video
+        ref={ref}
+        autoPlay
+        muted
+        playsInline
+        preload="auto"
+        poster="/4d/fondo-heroe-final.webp"
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover"
+      >
+        <source media="(max-width: 767px)" src="/4d/fondo-heroe-movil.mp4" type="video/mp4" />
+        <source src="/4d/fondo-heroe.mp4" type="video/mp4" />
+      </video>
+      {/* Velos: oscurecen abajo a la izquierda, donde va el texto, y dejan la obra limpia arriba a la derecha. */}
+      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,10,20,0.78)_0%,rgba(6,10,20,0.35)_45%,rgba(6,10,20,0)_70%)]" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#060A14]/85 to-transparent" />
+
+      <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 pt-32 sm:px-8 sm:pb-20">
+        <div className="max-w-2xl">
+          <Aparecer as="p" className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[13px] font-medium text-white/90 backdrop-blur">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#4ADE80]" aria-hidden="true" />
+            Obra Panorámica · Constructora Inspira, en Syncroniza 4D
           </Aparecer>
-          <Aparecer as="p" retraso={120} className="bajada mx-auto mt-6 max-w-2xl">
-            Curva S y valor ganado, costos integrados con iConstruye, Last Planner, modelo 4D y
-            reporte de terreno por WhatsApp, sobre los mismos datos de la obra.
+          <Aparecer as="h1" retraso={80} className="mt-6 text-[2.6rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.4rem]">
+            Su obra, antes de construirla. Y mientras la construye.
           </Aparecer>
-          <Aparecer retraso={180} className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <a href={IR_A_CONTACTO} className="btn-primario">
+          <Aparecer as="p" retraso={160} className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
+            Modelo 4D, Curva S, costos con iConstruye, Last Planner y reporte de terreno por WhatsApp,
+            sobre los mismos datos de la obra.
+          </Aparecer>
+          <Aparecer retraso={240} className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href={IR_A_CONTACTO} className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3.5 text-[15px] font-semibold text-tinta transition-colors hover:bg-white/90">
               Solicitar demostración <ArrowRight size={18} aria-hidden="true" />
             </a>
-            <a href="#producto" className="btn-secundario">Ver el producto</a>
-          </Aparecer>
-          <Aparecer as="p" retraso={220} className="mt-5 text-sm text-tinta-4">
-            Desarrollado en Chile · Compatible con MS Project, Revit e iConstruye
+            <a href="#producto" className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/10 px-6 py-3.5 text-[15px] font-semibold text-white backdrop-blur transition-colors hover:bg-white/20">
+              Ver la suite
+            </a>
           </Aparecer>
         </div>
-
-        <Aparecer retraso={260} className="relative mx-auto mt-14 max-w-5xl">
-          <Marco direccion="syncronizaco.cl · Curva S">
-            <Video src="/co/curva-s.mp4" poster="/co/curva-s.webp" etiqueta="Curva S programada versus real en Syncroniza" />
-          </Marco>
-          {/* El 4D de Panorámica asoma sobre la plataforma: dos productos, una obra. */}
-          <div className="absolute -bottom-10 -right-4 hidden w-[38%] overflow-hidden rounded-xl border-4 border-white shadow-[0_24px_60px_-16px_rgba(16,24,40,0.45)] md:block lg:-right-10">
-            <img src="/4d/heroe-final.webp" alt="Modelo 4D de la obra Panorámica con sus grúas, en Syncroniza 4D" width={1920} height={1080} className="block h-auto w-full" />
-            <span className="absolute bottom-2 left-2 rounded-md bg-tinta/75 px-2 py-1 text-[11px] font-medium text-white backdrop-blur">Syncroniza 4D · Panorámica</span>
-          </div>
-        </Aparecer>
       </div>
     </section>
   );

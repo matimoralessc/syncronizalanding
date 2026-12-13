@@ -126,6 +126,32 @@ export const AGENTE = { x: -14, z: 15 };
 const CERCA = { R: 4.6, el: 9, az: 8 };
 
 export const TOMAS = {
+  // Fondo del héroe de la landing clara (13-dic-2026, Matías: «el 4D se puede
+  // ver impresionante en máximas calidades, armemos videos de fondo»). Video
+  // a pantalla completa detrás del título, sin scroll: un dron que se acerca
+  // despacio en diagonal mientras Panorámica se levanta, con todo lo de
+  // presentar encendido. Sin agua (en esta obra arma una laguna que no existe)
+  // ni anclajes, ejes o cañerías.
+  fondo_heroe: {
+    cuadros: 450,
+    entorno: true,
+    preparar: async (page) => {
+      await apagarCanerias(page);
+      await realista(page);
+      const { aspecto } = await import('./estudio.mjs');
+      await aspecto(page, 'data-realista', true);
+      await aspecto(page, 'data-agua', false);
+      await lente(page, 32);
+      await page.waitForTimeout(5000);
+    },
+    terminar: encenderTodo,
+    en(t) {
+      const u = suave(t);
+      const mira = [CENTRO[0], lerp(6, 9, u), CENTRO[2]];
+      const dia = diaPorAvance(tramo(t, 0.04, 0.92), 60, 218, 0.25);
+      return { pos: orbita(lerp(58, 120, u), lerp(10, 15, u), lerp(172, 134, u), mira), mira, dia };
+    },
+  },
   // El héroe renovado: abre en primer plano con el agente Syncroniza, que
   // saluda sobre el terreno vacío y muestra el 4D en su tablet; la cámara sube
   // y se abre hasta el plano general mientras el edificio se levanta ciclo por
