@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight, Check, ChevronDown, ClipboardCheck, FileText, Gauge,
-  Mail, PlayCircle, ShieldCheck, Smartphone,
+  FolderOpen, Layers, Mail, PlayCircle, Smartphone,
 } from 'lucide-react';
 import { Aparecer, Encabezado, FondoVideo, Marco, Video, IR_A_CONTACTO } from './piezas.jsx';
 import Terreno from './Terreno.jsx';
@@ -306,12 +306,51 @@ function ControlDeObra() {
   );
 }
 
+// Quién usa Syncroniza y para qué. Sale de la matriz de roles y permisos real
+// (por rol y por obra) y de las reglas del producto: el 100 % de una
+// terminación solo lo recibe Calidad; los estados de pago llevan retención y folio.
+const ROLES = [
+  { rol: 'Gerencia', icono: Gauge, texto: 'SPI, CPI y resultado proyectado de cada obra, con el informe semanal en el celular. Sin esperar el cierre de mes.' },
+  { rol: 'Administración de obra', icono: FileText, texto: 'Presupuesto por centro de costo, órdenes de compra, estados de pago con retención y las facturas de iConstruye.' },
+  { rol: 'Oficina técnica', icono: Layers, texto: 'Programa de MS Project y modelo 4D vinculados, look ahead y restricciones antes de que frenen la obra.' },
+  { rol: 'Terreno', icono: Smartphone, texto: 'Reporta por WhatsApp: avance, fotos, guías y restricciones. Los compromisos de la semana le llegan al mismo chat.' },
+  { rol: 'Calidad', icono: ClipboardCheck, texto: 'Protocolos con checklist y firma. La recepción al 100 % de cada terminación la da Calidad, no quien la ejecuta.' },
+];
+
+function Roles() {
+  return (
+    <section aria-labelledby="roles-titulo" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
+      <div className="grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <Aparecer as="p" className="sobretitulo">Para todo el equipo</Aparecer>
+          <Aparecer as="h2" id="roles-titulo" retraso={60} className="titulo-seccion mt-3">Cada rol de la obra, con lo que necesita.</Aparecer>
+          <Aparecer as="p" retraso={120} className="bajada mt-5">
+            Permisos por rol y por obra: cada persona ve, registra y aprueba solo lo que le corresponde.
+          </Aparecer>
+        </div>
+        <ul className="grid gap-px overflow-hidden rounded-2xl border border-linea bg-linea sm:grid-cols-2 lg:col-span-8">
+          {ROLES.map(({ rol, icono: Icono, texto }, i) => (
+            <Aparecer as="li" key={rol} retraso={(i % 2) * 70} className={`bg-white p-6 ${i === ROLES.length - 1 ? 'sm:col-span-2' : ''}`}>
+              <div className="flex items-center gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-marca-suave text-marca"><Icono size={18} aria-hidden="true" /></span>
+                <h3 className="text-[17px] font-semibold text-tinta">{rol}</h3>
+              </div>
+              <p className="mt-3 text-[15px] leading-relaxed text-tinta-3">{texto}</p>
+            </Aparecer>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+
 const ADEMAS = [
   { icono: ClipboardCheck, titulo: 'Terminaciones por unidad', texto: 'Avance por partida y departamento, con observaciones en el plano y código QR en cada puerta.' },
   { icono: Gauge, titulo: 'Salud de obra', texto: 'Plazo, costo, productividad y compromisos en un índice, con alertas tempranas en el celular.' },
   { icono: FileText, titulo: 'Informe semanal', texto: 'Curva S, plazo, costo y compromisos de la semana, enviado al equipo cada viernes.' },
   { icono: Smartphone, titulo: 'En el celular', texto: 'La plataforma se instala como aplicación en Android y iPhone, con las alertas de la obra.' },
-  { icono: ShieldCheck, titulo: 'Permisos por rol', texto: 'Cada persona ve las obras y los módulos que su rol le permite.' },
+  { icono: FolderOpen, titulo: 'Documentación de la obra', texto: 'Planos y documentos por obra, con los permisos de cada persona. El agente los consulta por usted.' },
   { icono: PlayCircle, titulo: 'Tutoriales', texto: 'Cada módulo explicado en menos de un minuto, dentro de la plataforma.', enlace: { href: '/tutoriales', texto: 'Ver los tutoriales' } },
 ];
 
@@ -381,6 +420,8 @@ function Implementacion() {
 }
 
 const PREGUNTAS = [
+  ['¿Cómo se calcula el valor ganado?', 'Con el avance que reporta terreno en cada corte semanal, anclado a su fecha. El valor ganado no copia la forma del programa: si la obra se atrasa, la curva lo muestra en la semana en que pasa.'],
+  ['¿Maneja estados de pago?', 'Sí. Órdenes de compra con su imputación a centros de costo y estados de pago con anticipo, retención y folio, cruzados con las facturas de iConstruye.'],
   ['¿Hay que remodelar o reprogramar la obra?', 'No. Se usan el modelo IFC exportado desde Revit y el programa de MS Project que la oficina técnica ya tiene vigentes.'],
   ['¿El equipo de terreno tiene que instalar algo?', 'No. Reporta por WhatsApp, como ya lo hace: fotografías, audios y guías de despacho. La plataforma ordena esa información.'],
   ['¿Se integra con iConstruye?', 'Sí. Las facturas y órdenes de compra de iConstruye alimentan el control de costos por centro de costo, sin digitar.'],
@@ -468,6 +509,7 @@ export default function Pagina() {
         <ControlDeObra />
         <Giro4D />
         <Bandas />
+        <Roles />
         <Ademas />
         <Implementacion />
         <Preguntas />
