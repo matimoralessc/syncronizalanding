@@ -52,7 +52,6 @@ export function MapaSuite() {
 // Las secciones interactivas vienen de la versión oscura (src/landing) y se
 // bajan aparte: three.js y las demos no pesan en la carga del héroe.
 const Herramientas4D = lazy(() => import('../landing/Herramientas4D.jsx'));
-const Prueba4D = lazy(() => import('../landing/Prueba4D.jsx'));
 const PruebaLastPlanner = lazy(() => import('../landing/PruebaLastPlanner.jsx'));
 const Agente = lazy(() => import('../landing/Agente.jsx'));
 const Syncroniza360 = lazy(() => import('../landing/Syncroniza360.jsx'));
@@ -79,7 +78,6 @@ export function Bandas() {
     <>
       <Banda color={color('herramientas')} fondo="#0E1117">
         <Herramientas4D />
-        <Prueba4D />
       </Banda>
       <Banda color={color('last-planner-demo')} fondo="#0B1410">
         <PruebaLastPlanner />
