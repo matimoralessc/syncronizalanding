@@ -36,7 +36,7 @@ export default function Herramientas4D() {
   return (
     <section id="herramientas" aria-label="Herramientas de Syncroniza 4D" className="border-t border-white/10 bg-negro">
       <div className="mx-auto max-w-7xl px-5 py-24 sm:px-12 sm:py-28">
-        <Revelar as="p" className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-iso-sky">Syncroniza 4D · Obra Panorámica</Revelar>
+        <Revelar as="p" className="text-[13px] font-semibold uppercase tracking-[0.14em] text-iso-sky">Syncroniza 4D · Obra Panorámica</Revelar>
         <Revelar as="h2" retraso={80} className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
           Herramientas del visor, sobre una obra en ejecución.
         </Revelar>

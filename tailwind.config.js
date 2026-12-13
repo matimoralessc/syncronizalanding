@@ -22,6 +22,12 @@ export default {
         linea: "#E4E7EC",
         niebla: "#F5F7FA",
         marca: { DEFAULT: "#1B3F8F", hover: "#15336F", suave: "#EAF1FB" },
+        // Noche (13-dic-2026, segunda vuelta): con el héroe de cine y las bandas
+        // oscuras, las islas claras partían la página en dos sitios. Toda la
+        // landing va de noche; los grises de texto mantienen contraste AA.
+        noche: { DEFAULT: "#0A0F1A", 2: "#0E1524", 3: "#141C2E" },
+        bruma: { DEFAULT: "#C5CDDA", 2: "#8F9AAE", 3: "#66718A" },
+        cielo: "#7AA7F5",
         negro: "#000000",
         carbon: "#181818",
         grafito: "#1F1F1F",

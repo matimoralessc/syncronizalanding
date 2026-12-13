@@ -48,7 +48,7 @@ export function Encabezado({ sobretitulo, titulo, children, centrado = false, cl
 
 // Marco de navegador para las grabaciones de la plataforma: se entiende al tiro
 // que es un software y no una ilustración.
-export function Marco({ direccion = 'syncronizaco.cl', oscuro = false, children, className = '' }) {
+export function Marco({ direccion = 'syncronizaco.cl', oscuro = true, children, className = '' }) {
   return (
     <div className={`overflow-hidden rounded-xl border shadow-[0_24px_60px_-20px_rgba(16,24,40,0.25)] ${oscuro ? 'border-[#1f2633] bg-[#0f141c]' : 'border-linea bg-white'} ${className}`}>
       <div className={`flex items-center gap-2 border-b px-4 py-2.5 ${oscuro ? 'border-[#1f2633]' : 'border-linea bg-niebla'}`}>

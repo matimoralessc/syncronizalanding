@@ -72,7 +72,7 @@ export default function Agente() {
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[720px] w-[720px] -translate-x-1/2 -translate-y-[38%] rounded-full bg-iso-sky/[0.07] blur-[120px]" />
       <div className="relative mx-auto max-w-7xl px-5 py-24 sm:px-12 sm:py-28">
         <div className="max-w-3xl">
-          <Revelar as="p" className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-iso-sky">El agente Syncroniza</Revelar>
+          <Revelar as="p" className="text-[13px] font-semibold uppercase tracking-[0.14em] text-iso-sky">El agente Syncroniza</Revelar>
           <Revelar as="h2" retraso={80} className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
             Un integrante más del equipo de obra.
           </Revelar>

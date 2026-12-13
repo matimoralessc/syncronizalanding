@@ -28,7 +28,7 @@ export function MapaSuite() {
           <Aparecer as="li" key={id} retraso={(i % 3) * 70}>
             <a
               href={`#${id}`}
-              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-linea bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(16,24,40,0.3)]"
+              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(16,24,40,0.3)]"
               style={{ '--c': color }}
             >
               {/* Un velo del color del servicio, que se enciende al pasar el mouse. */}
@@ -36,8 +36,8 @@ export function MapaSuite() {
               <span className="relative flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-sm" style={{ background: color }}>
                 <Icono size={22} aria-hidden="true" />
               </span>
-              <h3 className="relative mt-5 text-lg font-semibold text-tinta">{nombre}</h3>
-              <p className="relative mt-1.5 flex-1 text-[15px] leading-relaxed text-tinta-3">{texto}</p>
+              <h3 className="relative mt-5 text-lg font-semibold text-white">{nombre}</h3>
+              <p className="relative mt-1.5 flex-1 text-[15px] leading-relaxed text-bruma-2">{texto}</p>
               <span className="relative mt-4 inline-flex items-center gap-1.5 text-[15px] font-semibold" style={{ color }}>
                 Ver en acción <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
               </span>

@@ -120,7 +120,7 @@ export default function PruebaLastPlanner() {
     <section id="last-planner-demo" aria-label="Last Planner" className="bg-negro">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-10 pt-24 sm:px-12 sm:pt-32 lg:grid-cols-12">
         <div className="min-w-0 lg:col-span-4">
-          <Revelar as="p" className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-iso-sky">Last Planner System</Revelar>
+          <Revelar as="p" className="text-[13px] font-semibold uppercase tracking-[0.14em] text-iso-sky">Last Planner System</Revelar>
           <Revelar as="h2" retraso={80} className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
             El plan de la semana, cumplido o explicado.
           </Revelar>
@@ -144,7 +144,7 @@ export default function PruebaLastPlanner() {
       <div id="lp-simulador" ref={tablero} className="mx-auto max-w-7xl scroll-mt-24 px-3 pb-24 sm:px-12">
         {abierto && (<>
         <div className="mb-5 px-2 sm:px-0">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-iso-sky">Simulación</p>
+          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-iso-sky">Simulación</p>
           <p className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Prepare la semana antes de que empiece.</p>
           <p className="mt-2 max-w-2xl text-[15.5px] leading-relaxed text-white/60">
             Registre lo que llega de terreno, libere las restricciones y cierre la semana para ver su PPC y las causas de no cumplimiento.
