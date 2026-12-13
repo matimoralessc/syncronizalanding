@@ -1,0 +1,66 @@
+# Caddyfile de la landing. Railpack lo usa en vez del suyo (lo procesa como
+# plantilla: {{.DIST_DIR}} e IndexFallback son sus variables). Es la plantilla
+# de Railpack (core/providers/node/Caddyfile.template) tal cual, más UNA cosa:
+# la redirección al dominio principal.
+#
+# syncroniza.cl es el dominio principal (13-dic-2026, Matías). www.syncroniza.cl
+# y syncroniza.app (con y sin www) responden 301 a syncroniza.cl con la misma
+# ruta, para no perder a quien tenga un enlace viejo ni partir el SEO en dos.
+# Solo se redirigen esos nombres: cualquier otro (el dominio *.up.railway.app,
+# una vista previa, localhost) se sirve normal, para poder probar.
+
+# global options
+{
+	admin off
+	persist_config off
+	auto_https off
+
+	log {
+		format json
+	}
+
+	servers {
+		trusted_proxies static private_ranges 100.0.0.0/8 # trust railway's proxy
+	}
+}
+
+# site block, listens on the $PORT environment variable, automatically assigned by railway
+:{$PORT:80} {
+	log {
+		format json
+	}
+
+	@dominio_secundario {
+		host www.syncroniza.cl syncroniza.app www.syncroniza.app
+		not path /health
+	}
+	redir @dominio_secundario https://syncroniza.cl{uri} permanent
+
+	respond /health 200
+
+	# Security headers
+	header {
+		# Prevent some browsers from MIME-sniffing a response away from the declared Content-Type
+		X-Content-Type-Options "nosniff"
+		# Remove Server header
+		-Server
+	}
+
+	# serve from the 'dist' folder (Vite builds into the 'dist' folder)
+	root * {{.DIST_DIR}}
+
+	# Handle static files
+	file_server {
+		hide .git
+		hide .env*
+	}
+
+	# Compression with more formats
+	encode {
+		gzip
+		zstd
+	}
+
+	# match against direct against HTML file matches, folder-level index.html, and optionally fallback to root index.html
+	try_files {path} {path}.html {path}/index.html{{if .IndexFallback}} /index.html{{end}}
+}
