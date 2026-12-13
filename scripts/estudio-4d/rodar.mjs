@@ -38,6 +38,16 @@ if (toma.agente) {
   }, { x, z, rumbo });
 }
 
+// Antes del primer cuadro la cámara se pone en su lugar y se espera: si no, el
+// cuadro 0 salía con piezas que el visor recién termina de esconder al moverse
+// (los ejes rojos en heroe_cine) y el bucle parpadeaba al empalmar.
+{
+  const { pos, mira, desfase } = toma.en(0);
+  await E.camara(page, pos, mira, desfase);
+  await page.waitForTimeout(4000);
+  await E.esperarQuieto(page);
+}
+
 let diaActual = null;
 const t0 = Date.now();
 let n = 0;

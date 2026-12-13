@@ -87,9 +87,10 @@ function Heroe() {
         <source src="/4d/heroe-cine.mp4" type="video/mp4" />
       </video>
       {/* Velos: el texto se apoya en la izquierda; la obra, a la derecha, queda limpia. */}
-      <div aria-hidden="true" className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(6,10,20,0.88)_0%,rgba(6,10,20,0.62)_32%,rgba(6,10,20,0.12)_58%,rgba(6,10,20,0)_72%)] md:block" />
+      <div aria-hidden="true" className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(6,10,20,0.9)_0%,rgba(6,10,20,0.78)_30%,rgba(6,10,20,0.35)_50%,rgba(6,10,20,0)_66%)] md:block" />
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#060A14]/70 to-transparent" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#060A14] via-[#060A14]/70 to-transparent md:h-1/4 md:via-transparent" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[#060A14]/40 md:hidden" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-4/5 bg-gradient-to-t from-[#060A14] via-[#060A14]/85 to-transparent md:h-1/4 md:via-transparent" />
 
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-14 pt-32 sm:px-8 md:pb-24">
         <div className="max-w-[34rem]">
