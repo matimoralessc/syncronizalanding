@@ -309,6 +309,8 @@ export const TOMAS = {
   // primer cuadro, desde el lado de la laguna con la fachada al sol, cámara que se mece en un arco corto
   // (va y vuelve: el bucle empalma sin salto) y la obra corrida a la derecha
   // con el desfase focal, para que el texto viva a la izquierda sin taparla.
+  // El video publicado (13-dic) se grabó con R 138, desfase −0,16 R y nubes:
+  // Matías lo aprobó así. Los valores de abajo son la versión corregida, sin grabar.
   heroe_cine: {
     cuadros: 600,
     bucle: true,
