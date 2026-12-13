@@ -170,3 +170,9 @@
 @media (prefers-reduced-motion: reduce) {
   .aparecer, .aparecer.esta-dentro { opacity: 1; transform: none; transition: none; }
 }
+
+/* Bandas de color (13-dic-2026): las secciones interactivas heredadas de la
+   versión oscura pierden su fondo negro y toman el de la banda. */
+.banda section { background: transparent !important; border-color: rgb(255 255 255 / 0.08); }
+/* Los rótulos de cada sección toman el color de su servicio. */
+.banda p.text-iso-sky { color: var(--banda); filter: brightness(1.25); }

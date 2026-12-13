@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import {
   ArrowRight, Check, ChevronDown, ClipboardCheck, FileText, Gauge,
-  Mail, PlayCircle, ScanEye, ShieldCheck,
+  Mail, PlayCircle, ShieldCheck, Smartphone,
 } from 'lucide-react';
 import { Aparecer, Encabezado, Marco, Video, IR_A_CONTACTO } from './piezas.jsx';
 import Terreno from './Terreno.jsx';
 import Contacto from './Contacto.jsx';
+import { MapaSuite, Bandas } from './Suite.jsx';
 
 // La landing (13-dic-2026, tercera vuelta). Matías: «hoy está horrible… fue
 // mala idea lo del scroll». La anterior medía ~13 pantallas, secuestraba la
@@ -42,10 +43,12 @@ function Nav() {
           <img src="/syncroniza-isotipo.png" alt="" width={28} height={28} className="h-7 w-7" />
           <span className="text-[17px] font-semibold tracking-tight text-tinta">Syncroniza</span>
         </a>
-        <ul className="hidden items-center gap-7 text-[15px] text-tinta-2 md:flex">
-          <li><a className="transition-colors hover:text-tinta" href="#producto">Producto</a></li>
+        <ul className="hidden items-center gap-6 text-[15px] text-tinta-2 lg:flex">
+          <li><a className="transition-colors hover:text-tinta" href="#plataforma">Control de obra</a></li>
+          <li><a className="transition-colors hover:text-tinta" href="#herramientas">4D</a></li>
+          <li><a className="transition-colors hover:text-tinta" href="#agente">Agente</a></li>
+          <li><a className="transition-colors hover:text-tinta" href="#syncroniza-360">360°</a></li>
           <li><a className="transition-colors hover:text-tinta" href="#implementacion">Implementación</a></li>
-          <li><a className="transition-colors hover:text-tinta" href="#preguntas">Preguntas</a></li>
         </ul>
         <a href={IR_A_CONTACTO} className="btn-primario ml-auto whitespace-nowrap !px-4 !py-2 text-sm"><span className="sm:hidden">Demostración</span><span className="hidden sm:inline">Solicitar demostración</span></a>
       </nav>
@@ -62,7 +65,7 @@ function Heroe() {
         <div className="mx-auto max-w-4xl text-center">
           <Aparecer as="p" className="sobretitulo">Control de obra para constructoras</Aparecer>
           <Aparecer as="h1" retraso={60} className="mt-4 text-4xl font-semibold tracking-tight text-tinta sm:text-[3.4rem] sm:leading-[1.08]">
-            Programa, costos y terreno de su obra, en una sola plataforma.
+            Programa, costos y terreno de su obra, <span className="bg-gradient-to-r from-marca via-[#2563EB] to-[#0EA5E9] bg-clip-text text-transparent">en una sola plataforma.</span>
           </Aparecer>
           <Aparecer as="p" retraso={120} className="bajada mx-auto mt-6 max-w-2xl">
             Curva S y valor ganado, costos integrados con iConstruye, Last Planner, modelo 4D y
@@ -171,67 +174,42 @@ function Bloque({ id, sobretitulo, titulo, bajada, puntos, tomas, cifra, inverti
   );
 }
 
-function Producto() {
+// Control de obra: el corazón del día a día (curvas, costos, hormigón,
+// terminaciones) y el canal de terreno que lo alimenta. Fondo claro; los
+// servicios interactivos vienen después, cada uno en su banda de color.
+function ControlDeObra() {
   return (
-    <section id="producto" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
-      <Encabezado centrado sobretitulo="El producto" titulo="Lo que necesita la obra, conectado.">
-        Cuatro módulos sobre una sola base de datos: lo que se reporta en terreno mueve el avance,
-        el avance mueve la Curva S y los costos, sin planillas de por medio.
-      </Encabezado>
-
-      <div className="mt-20 space-y-24 sm:space-y-28">
+    <section className="border-t border-linea bg-niebla">
+      <div className="mx-auto max-w-6xl space-y-24 px-5 py-24 sm:space-y-28 sm:px-8 sm:py-28">
         <Bloque
-          sobretitulo="Costos y avance"
+          id="plataforma"
+          sobretitulo="Control de obra"
           titulo="Sepa dónde gana y dónde pierde, antes del cierre."
           bajada="Avance programado, real, estados de pago y costo real sobre el mismo eje, actualizado con cada corte semanal."
           puntos={[
             'Curva S, SPI, CPI y atraso en días, calculados desde el programa de la obra.',
             'Presupuesto, gastado y resultado proyectado por centro de costo, con facturas y órdenes de compra de iConstruye.',
-            'Informe semanal en PDF al equipo y a la gerencia cada viernes.',
+            'Hormigón despachado versus colocado y terminaciones por unidad.',
           ]}
+          cifra={{ valor: '−12 %', texto: 'promedio en sobrecostos de hormigón' }}
           tomas={[
             { nombre: 'Curva S', video: '/co/curva-s.mp4', poster: '/co/curva-s.webp', direccion: 'syncronizaco.cl · Curva S' },
             { nombre: 'Costos', video: '/co/costos.mp4', poster: '/co/costos.webp', direccion: 'syncronizaco.cl · Costos' },
             { nombre: 'Avance semanal', video: '/co/semanal.mp4', poster: '/co/semanal.webp', direccion: 'syncronizaco.cl · Avance por semana' },
+            { nombre: 'Hormigón', video: '/co/hormigon.mp4', poster: '/co/hormigon.webp', direccion: 'syncronizaco.cl · Hormigón' },
+            { nombre: 'Terminaciones', video: '/co/terminaciones.mp4', poster: '/co/terminaciones.webp', direccion: 'syncronizaco.cl · Terminaciones' },
           ]}
         />
         <Bloque
-          invertido
-          sobretitulo="Last Planner"
-          titulo="El plan de la semana, cumplido o explicado."
-          bajada="Restricciones con responsable, compromiso y fecha, y el cumplimiento de cada semana a la vista de todos."
-          puntos={[
-            'Tablero semanal de restricciones y su liberación.',
-            'PPC, tiempo medio de liberación y causas de no cumplimiento por semana.',
-            'Las observaciones del modelo 4D se convierten en restricciones con un clic.',
-          ]}
-          tomas={[{ nombre: 'Last Planner', video: '/co/last-planner.mp4', poster: '/co/last-planner.webp', direccion: 'syncronizaco.cl · Last Planner' }]}
-        />
-        <Bloque
-          sobretitulo="Modelo 4D"
-          titulo="La obra en 4D, antes de construirla."
-          bajada="El modelo de Revit y el programa de MS Project vigentes, vinculados: cada elemento aparece en la fecha que le toca."
-          puntos={[
-            'Hormigón programado versus colocado, con las guías de despacho validadas.',
-            'Planificación semanal sobre el modelo, con cubicación de hormigón, moldaje y fierro.',
-            'Observaciones ubicadas en el modelo, con fotografía y responsable.',
-          ]}
-          cifra={{ valor: '−12 %', texto: 'promedio en sobrecostos de hormigón' }}
-          tomas={[
-            { nombre: 'Hormigón', video: '/4d/herramientas/hormigon.mp4', poster: '/4d/herramientas/hormigon.webp', direccion: 'syncroniza4d.cl · Panorámica', oscuro: true },
-            { nombre: 'Cubicación', video: '/4d/herramientas/cubicacion.mp4', poster: '/4d/herramientas/cubicacion.webp', direccion: 'syncroniza4d.cl · Panorámica', oscuro: true },
-            { nombre: 'Observaciones', video: '/4d/herramientas/observaciones.mp4', poster: '/4d/herramientas/observaciones.webp', direccion: 'syncroniza4d.cl · Panorámica', oscuro: true },
-          ]}
-        />
-        <Bloque
+          id="terreno"
           invertido
           sobretitulo="Terreno por WhatsApp"
           titulo="El terreno reporta como siempre. La plataforma se actualiza sola."
-          bajada="Fotografías, audios y guías de despacho llegan por WhatsApp y alimentan el avance real. El agente Syncroniza responde consultas con los datos vigentes."
+          bajada="Fotografías, audios y guías de despacho llegan por WhatsApp y alimentan el avance real, sin instalar nada en terreno."
           puntos={[
             'Fotografías clasificadas por elemento y ubicación.',
             'Audios transcritos y guías de hormigón leídas automáticamente.',
-            'Consultas de avance, costos y restricciones al agente, en WhatsApp o en la plataforma.',
+            'Restricciones registradas desde el chat, directo al Last Planner.',
           ]}
           medio={<Terreno />}
         />
@@ -244,7 +222,7 @@ const ADEMAS = [
   { icono: ClipboardCheck, titulo: 'Terminaciones por unidad', texto: 'Avance por partida y departamento, con observaciones en el plano y código QR en cada puerta.' },
   { icono: Gauge, titulo: 'Salud de obra', texto: 'Plazo, costo, productividad y compromisos en un índice, con alertas tempranas en el celular.' },
   { icono: FileText, titulo: 'Informe semanal', texto: 'Curva S, plazo, costo y compromisos de la semana, enviado al equipo cada viernes.' },
-  { icono: ScanEye, titulo: 'Recorrido 360°', texto: 'Fotos 360 desde puntos fijos, semana a semana, para comparar sin adivinar.', enlace: { href: '/360', texto: 'Ver la demostración' } },
+  { icono: Smartphone, titulo: 'En el celular', texto: 'La plataforma se instala como aplicación en Android y iPhone, con las alertas de la obra.' },
   { icono: ShieldCheck, titulo: 'Permisos por rol', texto: 'Cada persona ve las obras y los módulos que su rol le permite.' },
   { icono: PlayCircle, titulo: 'Tutoriales', texto: 'Cada módulo explicado en menos de un minuto, dentro de la plataforma.', enlace: { href: '/tutoriales', texto: 'Ver los tutoriales' } },
 ];
@@ -355,7 +333,7 @@ function Pie() {
         <nav aria-label="Pie" className="flex flex-wrap gap-x-6 gap-y-2 sm:ml-8">
           <a className="hover:text-tinta" href="#producto">Producto</a>
           <a className="hover:text-tinta" href="/tutoriales">Tutoriales</a>
-          <a className="hover:text-tinta" href="/360">Recorrido 360°</a>
+          <a className="hover:text-tinta" href="#syncroniza-360">Recorrido 360°</a>
           <a className="inline-flex items-center gap-1.5 hover:text-tinta" href="mailto:contacto@syncroniza.cl"><Mail size={15} aria-hidden="true" />contacto@syncroniza.cl</a>
         </nav>
         <p className="sm:ml-auto">Santiago, Chile · © 2026 Syncroniza</p>
@@ -372,7 +350,9 @@ export default function Pagina() {
       <main id="contenido" tabIndex={-1} className="outline-none">
         <Heroe />
         <EnObra />
-        <Producto />
+        <MapaSuite />
+        <ControlDeObra />
+        <Bandas />
         <Ademas />
         <Implementacion />
         <Preguntas />
