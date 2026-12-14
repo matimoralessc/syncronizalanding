@@ -31,7 +31,8 @@ export function orbita(az, el, R, mira) {
 // tiempo se sienta pasar también en los tramos tranquilos.
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const tareas = JSON.parse(fs.readFileSync(path.join(aqui, 'datos-tareas.json'), 'utf8'));
-export function diaPorAvance(u, desde = 55, hasta = 222, calendario = 0.2) {
+export function diaPorAvance(u, desde = 55, hasta = 222, calendario = 0.2, datos = tareas) {
+  const tareas = datos;
   const total = tareas.reduce((a, x) => a + x.n, 0);
   const visibles = (d) => tareas.reduce((a, x) => a + (d >= x.s ? x.n : 0), 0);
   const meta = clamp(u) * total;
@@ -145,8 +146,8 @@ const CERCA = { R: 4.6, el: 9, az: 8 };
 // la vista sólo en esta pestaña, pisando `visible` de cada objeto (el visor lo
 // reescribe en cada cambio de fecha, así que una asignación no basta).
 export const MIRADOR = [7.7, 7, -15.6];
-async function escenaMirador(page) {
-  return page.evaluate(() => {
+async function escenaMirador(page, fijarFachadas = true) {
+  return page.evaluate((fijarFachadas) => {
     const sc = window.ctx.world.scene.three;
     const fijar = (o, v) => { try { Object.defineProperty(o, 'visible', { configurable: true, get: () => v, set: () => {} }); } catch {} };
     const faena = sc.children.find((c) => c.name === 's4d-entorno')?.children.find((c) => c.name === 'faena');
@@ -156,10 +157,85 @@ async function escenaMirador(page) {
     let anillos = 0;
     sc.children.find((c) => c.name === 'faena')?.traverse((o) => { if (o.isMesh && o.geometry?.type === 'RingGeometry') { fijar(o, false); anillos++; } });
     const F = sc.children.find((c) => c.name === 'fachadas');
-    for (const t of F?.children ?? []) fijar(t, true);
+    if (fijarFachadas) for (const t of F?.children ?? []) fijar(t, true);
     window.ctx.world.renderer.needsUpdate = true;
     return { cierre: !!cierre, anillos, tramos: F?.children.length ?? 0 };
+  }, fijarFachadas);
+}
+// Las fachadas según el programa (14-dic, Matías: «es como solo imagen, no va
+// creciendo la obra ni moviéndose los andamios»). Fijarlas a la vista las dejaba
+// quietas: el visor sólo mueve andamio y pintura de los tramos que no están
+// ocultos, y en esta obra los 23 están guardados como ocultos. Se destildan en
+// el panel SÓLO en esta pestaña, con tres candados para que no llegue a la obra:
+// el panel no puede escribir su clave en localStorage, ninguna petición que no
+// sea GET sale, y no se baja el estado compartido (cada 3 s volvería a traer
+// los ocultos). terminar() recarga la página y todo vuelve a como está guardado.
+async function fachadasSegunPrograma(page) {
+  await page.route('**/*', (r) => {
+    const q = r.request(), m = q.method();
+    if (m !== 'GET' && m !== 'HEAD' && m !== 'OPTIONS') return r.abort();
+    if (/\/estado(\?|$)/.test(q.url())) return r.abort();
+    return r.continue();
   });
+  return page.evaluate(async () => {
+    const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+    if (!window.__setItemOriginal) {
+      const o = Storage.prototype.setItem; window.__setItemOriginal = o;
+      Storage.prototype.setItem = function (k, v) { if (String(k).startsWith('s4d.fachadas.')) return; return o.call(this, k, v); };
+    }
+    const b = document.getElementById('btn-fachadas');
+    if (!b) return 'sin panel';
+    b.click(); await espera(800);
+    // El panel se redibuja tras cada casilla: hay que volver a buscarlas.
+    let n = 0;
+    for (let i = 0; i < 60; i++) {
+      const c = document.querySelector('input[data-ver]:not(:checked)');
+      if (!c) break;
+      c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); n++; await espera(150);
+    }
+    const quedan = document.querySelectorAll('input[data-ver]:not(:checked)').length;
+    b.click(); await espera(400);
+    return { mostrados: n, quedan };
+  });
+}
+async function soltarFachadas(page) {
+  await page.unroute('**/*').catch(() => {});
+  await page.evaluate(() => { if (window.__setItemOriginal) Storage.prototype.setItem = window.__setItemOriginal; });
+  await page.reload();
+  await page.waitForTimeout(15000);
+}
+// Curva de avance del Mirador (sacada con el programa abierto en el estudio).
+const tareasMirador = JSON.parse(fs.readFileSync(path.join(aqui, 'datos-tareas-mirador.json'), 'utf8'));
+// La cámara del bucle del Mirador en función de τ (una vuelta = 1). La toma de
+// la obra que se levanta la usa con τ negativo para desembocar en el bucle con
+// la misma posición y la misma velocidad: el corte entre los dos videos no se ve.
+const nume = (k, d) => Number(process.env[k] ?? d);
+function poseMirador(tau, extra = [0, 0, 0]) {
+  const o = Math.sin(2 * Math.PI * tau), c = Math.cos(2 * Math.PI * tau);
+  const mira = [MIRADOR[0], nume('MIRA_Y', 9), MIRADOR[2]];
+  const R = nume('R', 122) + 5 * c + extra[1];
+  const az = nume('AZ', 235) + 9 * o + extra[0];
+  return { pos: orbita(az, nume('EL', 13) + 1.5 * c + extra[2], R, mira), mira, desfase: [-nume('DES', 0.17) * R, 0, 0] };
+}
+// Día del bucle: el edificio terminado, pintado y sin andamios.
+const DIA_FINAL = 500;
+async function prepararMirador(page, dia) {
+  const { aspecto, fijarDia } = await import('./estudio.mjs');
+  await realista(page);
+  // Las nubes corren en tiempo real: sus sombras saltan en el empalme del bucle.
+  await aspecto(page, 'data-nubes', false);
+  console.log('fachadas:', JSON.stringify(await fachadasSegunPrograma(page)));
+  await fijarDia(page, dia);
+  await page.waitForTimeout(3000);
+  // Después de la fecha: los anillos de la grúa se arman al moverla.
+  console.log('escena:', JSON.stringify(await escenaMirador(page, false)));
+  console.log('cordillera apagada:', await cordillera(page, false));
+  await horaDelSol(page, nume('HORA', 17.5));
+  await lente(page, nume('FOV', 30));
+  await page.waitForTimeout(4000);
+}
+async function terminarMirador(page) {
+  await quitarFijados(page); await cordillera(page, true); await encenderTodo(page); await soltarFachadas(page);
 }
 // La cordillera (panel Gráficos del visor; se guarda en el perfil del estudio,
 // no en la obra). Con el lente de 30° y la cámara baja sólo asoman las puntas
@@ -363,29 +439,30 @@ export const TOMAS = {
   // con el desfase focal, para que el texto viva a la izquierda sin taparla.
   // El video publicado (13-dic) se grabó con R 138, desfase −0,16 R y nubes:
   // Matías lo aprobó así. Los valores de abajo son la versión corregida, sin grabar.
-  // Bucle sobre el Mirador con las fachadas en obra. DIA = día del deslizador.
-  mirador_cine: { cuadros: 600, bucle: true, entorno: true,
-    preparar: async (page) => {
-      const { aspecto, fijarDia } = await import('./estudio.mjs');
-      await realista(page);
-      // Las nubes corren en tiempo real: sus sombras saltan en el empalme del bucle.
-      await aspecto(page, 'data-nubes', false);
-      await fijarDia(page, Number(process.env.DIA ?? 322));
-      await page.waitForTimeout(3000);
-      console.log('escena:', JSON.stringify(await escenaMirador(page)));
-      console.log('cordillera apagada:', await cordillera(page, false));
-      await horaDelSol(page, Number(process.env.HORA ?? 11));
-      await lente(page, Number(process.env.FOV ?? 30));
-      await page.waitForTimeout(4000);
-    },
-    terminar: async (page) => { await quitarFijados(page); await cordillera(page, true); await encenderTodo(page); },
+  // Héroe de la landing, en dos videos (14-dic-2026). Primero, una sola vez,
+  // la obra que se levanta: desde un 35 % de la estructura (abrir con el
+  // terreno vacío no le gustó) hasta la losa de techo, y después los andamios
+  // de Pedro subiendo con el maquillaje y bajando con la pintura, tramo a tramo,
+  // según el programa. La cámara se acerca y desemboca en el bucle.
+  mirador_obra: { cuadros: 720, entorno: true,
+    preparar: (page) => prepararMirador(page, 190),
+    terminar: terminarMirador,
     en(t) {
-      const o = Math.sin(2 * Math.PI * t), c = Math.cos(2 * Math.PI * t);
-      const mira = [MIRADOR[0], Number(process.env.MIRA_Y ?? 9), MIRADOR[2]];
-      const R = Number(process.env.R ?? 150) + 5 * c;
-      const az = Number(process.env.AZ ?? 200) + 9 * o;
-      return { pos: orbita(az, Number(process.env.EL ?? 16) + 1.5 * c, R, mira), mira, desfase: [-Number(process.env.DES ?? 0.2) * R, 0, 0] };
+      // Estructura de 0,02 a 0,46 por avance visible; fachadas (día 283 al 492) de 0,48 a 0,95.
+      const dia = t < 0.47 ? diaPorAvance(tramo(t, 0.02, 0.46), 190, 282, 0.2, tareasMirador)
+        : t < 0.96 ? Math.round(lerp(283, 492, tramo(t, 0.48, 0.95))) : DIA_FINAL;
+      // τ negativo: el bucle «antes de empezar», más un desvío que se apaga con
+      // derivada cero. En el último cuadro queda justo un paso antes del cuadro 0 del bucle.
+      const tau = (t * (this.cuadros - 1) - this.cuadros) / TOMAS.mirador_cine.cuadros;
+      const w = 1 - suave(t);
+      return { ...poseMirador(tau, [-38 * w, 40 * w, 7 * w]), dia };
     } },
+  // Después, en bucle: el Mirador terminado, la cámara meciéndose (va y vuelve).
+  // 450 cuadros (15 s) a 1920: a 2560 y 600 cuadros eran 2,5 h de grabación.
+  mirador_cine: { cuadros: 450, bucle: true, entorno: true,
+    preparar: (page) => prepararMirador(page, DIA_FINAL),
+    terminar: terminarMirador,
+    en(t) { return poseMirador(t); } },
   heroe_cine: {
     cuadros: 600,
     bucle: true,

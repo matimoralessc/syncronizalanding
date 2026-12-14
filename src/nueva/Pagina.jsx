@@ -65,17 +65,32 @@ function Nav() {
 // el cierre de faena que cruzaba la calle, luz de tarde y la cámara meciéndose
 // en bucle con la obra corrida a la derecha para que el texto no la tape.
 function Heroe() {
-  const ref = useRef(null);
+  // Dos videos (14-dic, Matías: «es como solo imagen, no va creciendo la obra»):
+  // la obra que se levanta corre una vez y desemboca en el bucle del edificio
+  // terminado. El último cuadro de la primera es el paso anterior al primero del
+  // bucle; el bucle espera debajo, ya cargado, y la primera se apaga recién
+  // cuando él está corriendo, así el cambio no se ve.
+  const obra = useRef(null);
+  const bucle = useRef(null);
+  const [enBucle, setEnBucle] = useState(false);
   useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+    const o = obra.current, b = bucle.current;
+    if (!o || !b) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      o.removeAttribute('autoplay'); o.pause(); setEnBucle(true);
+      return;
+    }
+    const alTerminar = () => {
+      b.currentTime = 0;
+      b.play().then(() => setEnBucle(true)).catch(() => setEnBucle(true));
+    };
+    o.addEventListener('ended', alTerminar);
+    return () => o.removeEventListener('ended', alTerminar);
   }, []);
   return (
     <section id="inicio" className="relative flex min-h-[100svh] items-end overflow-hidden bg-[#0B1220] text-white md:items-center">
       <video
-        ref={ref}
-        autoPlay
+        ref={bucle}
         muted
         loop
         playsInline
@@ -86,6 +101,19 @@ function Heroe() {
       >
         <source media="(max-width: 767px)" src="/4d/heroe-mirador-movil.mp4" type="video/mp4" />
         <source src="/4d/heroe-mirador.mp4" type="video/mp4" />
+      </video>
+      <video
+        ref={obra}
+        autoPlay
+        muted
+        playsInline
+        preload="auto"
+        poster="/4d/heroe-mirador-obra-inicio.webp"
+        aria-hidden="true"
+        className={`absolute inset-0 h-full w-full object-cover ${enBucle ? 'invisible' : ''}`}
+      >
+        <source media="(max-width: 767px)" src="/4d/heroe-mirador-obra-movil.mp4" type="video/mp4" />
+        <source src="/4d/heroe-mirador-obra.mp4" type="video/mp4" />
       </video>
       {/* Velos: el texto se apoya en la izquierda; la obra, a la derecha, queda limpia. */}
       <div aria-hidden="true" className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(6,10,20,0.9)_0%,rgba(6,10,20,0.78)_30%,rgba(6,10,20,0.35)_50%,rgba(6,10,20,0)_66%)] md:block" />
