@@ -137,6 +137,58 @@ export async function encenderTodo(page) {
 export const AGENTE = { x: -14, z: 15 };
 const CERCA = { R: 4.6, el: 9, az: 8 };
 
+// ── Mirador de Tobalaba para la landing (13-dic-2026) ────────────────────────
+// Matías: «este es el edificio que quiero»; sin el cierre de faena que cruza la
+// calle (el automático del entorno detallado, ~104 × 102 m, más grande que el
+// deslinde) y con las fachadas y los andamios que dibujó Pedro. Los 23 tramos
+// están guardados como ocultos en la obra: NO se tocan sus datos; se fuerzan a
+// la vista sólo en esta pestaña, pisando `visible` de cada objeto (el visor lo
+// reescribe en cada cambio de fecha, así que una asignación no basta).
+export const MIRADOR = [7.7, 7, -15.6];
+async function escenaMirador(page) {
+  return page.evaluate(() => {
+    const sc = window.ctx.world.scene.three;
+    const fijar = (o, v) => { try { Object.defineProperty(o, 'visible', { configurable: true, get: () => v, set: () => {} }); } catch {} };
+    const faena = sc.children.find((c) => c.name === 's4d-entorno')?.children.find((c) => c.name === 'faena');
+    const cierre = faena?.children.find((c) => c.name === 'faena-cierre');
+    if (cierre) fijar(cierre, false);
+    // Los anillos de alcance de la grúa (verde y ámbar) son ayudas de planificación, no obra.
+    let anillos = 0;
+    sc.children.find((c) => c.name === 'faena')?.traverse((o) => { if (o.isMesh && o.geometry?.type === 'RingGeometry') { fijar(o, false); anillos++; } });
+    const F = sc.children.find((c) => c.name === 'fachadas');
+    for (const t of F?.children ?? []) fijar(t, true);
+    window.ctx.world.renderer.needsUpdate = true;
+    return { cierre: !!cierre, anillos, tramos: F?.children.length ?? 0 };
+  });
+}
+// La cordillera (panel Gráficos del visor; se guarda en el perfil del estudio,
+// no en la obra). Con el lente de 30° y la cámara baja sólo asoman las puntas
+// por el borde de arriba y, con el pie perdido en la bruma, se ven como una
+// mancha gris colgando del cielo: en esta toma va apagada.
+async function cordillera(page, si) {
+  return page.evaluate(async (si) => {
+    const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+    const btn = document.getElementById('btn-aspecto');
+    btn.click(); await espera(300);
+    const g = document.querySelector('#menu-aspecto [data-graficos]');
+    if (!g) { btn.click(); return 'sin gráficos'; }
+    g.click(); await espera(400);
+    const op = document.querySelector(`[data-clave="cordillera"][data-i="${si ? 1 : 0}"]`);
+    const antes = op?.getAttribute('aria-checked');
+    op?.click(); await espera(200);
+    document.querySelector('[data-a="cerrar"].gr-btn')?.click();
+    return op ? (antes === 'true' ? 'ya estaba' : 'cambiado') : 'sin opción';
+  }, si);
+}
+async function quitarFijados(page) {
+  await page.evaluate(() => {
+    const sc = window.ctx.world.scene.three;
+    const sueltos = [];
+    sc.traverse((o) => { if (Object.getOwnPropertyDescriptor(o, 'visible')?.get) sueltos.push(o); });
+    for (const o of sueltos) { delete o.visible; o.visible = true; }
+  });
+}
+
 export const TOMAS = {
   // Fondo del héroe de la landing clara (13-dic-2026, Matías: «el 4D se puede
   // ver impresionante en máximas calidades, armemos videos de fondo»). Video
@@ -311,6 +363,29 @@ export const TOMAS = {
   // con el desfase focal, para que el texto viva a la izquierda sin taparla.
   // El video publicado (13-dic) se grabó con R 138, desfase −0,16 R y nubes:
   // Matías lo aprobó así. Los valores de abajo son la versión corregida, sin grabar.
+  // Bucle sobre el Mirador con las fachadas en obra. DIA = día del deslizador.
+  mirador_cine: { cuadros: 600, bucle: true, entorno: true,
+    preparar: async (page) => {
+      const { aspecto, fijarDia } = await import('./estudio.mjs');
+      await realista(page);
+      // Las nubes corren en tiempo real: sus sombras saltan en el empalme del bucle.
+      await aspecto(page, 'data-nubes', false);
+      await fijarDia(page, Number(process.env.DIA ?? 322));
+      await page.waitForTimeout(3000);
+      console.log('escena:', JSON.stringify(await escenaMirador(page)));
+      console.log('cordillera apagada:', await cordillera(page, false));
+      await horaDelSol(page, Number(process.env.HORA ?? 11));
+      await lente(page, Number(process.env.FOV ?? 30));
+      await page.waitForTimeout(4000);
+    },
+    terminar: async (page) => { await quitarFijados(page); await cordillera(page, true); await encenderTodo(page); },
+    en(t) {
+      const o = Math.sin(2 * Math.PI * t), c = Math.cos(2 * Math.PI * t);
+      const mira = [MIRADOR[0], Number(process.env.MIRA_Y ?? 9), MIRADOR[2]];
+      const R = Number(process.env.R ?? 150) + 5 * c;
+      const az = Number(process.env.AZ ?? 200) + 9 * o;
+      return { pos: orbita(az, Number(process.env.EL ?? 16) + 1.5 * c, R, mira), mira, desfase: [-Number(process.env.DES ?? 0.2) * R, 0, 0] };
+    } },
   heroe_cine: {
     cuadros: 600,
     bucle: true,

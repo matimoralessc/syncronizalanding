@@ -60,9 +60,10 @@ function Nav() {
 
 // El héroe, segunda vuelta (13-dic-2026). Matías sobre la primera: «la primera
 // parte no me gusta nada». Abría con el terreno vacío bajo un cielo gris y el
-// título encima de la obra. Ahora es cine: Panorámica ya levantada, desde el
-// lado de la laguna con la fachada al sol, la cámara meciéndose en bucle y la
-// obra corrida a la derecha para que el texto quede a la izquierda sin taparla.
+// título encima de la obra. Ahora es cine, y desde la tercera vuelta (13-dic,
+// pedido de Matías) con Mirador de Tobalaba: fachadas y andamios encendidos, sin
+// el cierre de faena que cruzaba la calle, luz de tarde y la cámara meciéndose
+// en bucle con la obra corrida a la derecha para que el texto no la tape.
 function Heroe() {
   const ref = useRef(null);
   useEffect(() => {
@@ -79,12 +80,12 @@ function Heroe() {
         loop
         playsInline
         preload="auto"
-        poster="/4d/heroe-cine-inicio.webp"
+        poster="/4d/heroe-mirador-inicio.webp"
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover"
       >
-        <source media="(max-width: 767px)" src="/4d/heroe-cine-movil.mp4" type="video/mp4" />
-        <source src="/4d/heroe-cine.mp4" type="video/mp4" />
+        <source media="(max-width: 767px)" src="/4d/heroe-mirador-movil.mp4" type="video/mp4" />
+        <source src="/4d/heroe-mirador.mp4" type="video/mp4" />
       </video>
       {/* Velos: el texto se apoya en la izquierda; la obra, a la derecha, queda limpia. */}
       <div aria-hidden="true" className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(6,10,20,0.9)_0%,rgba(6,10,20,0.78)_30%,rgba(6,10,20,0.35)_50%,rgba(6,10,20,0)_66%)] md:block" />
@@ -120,7 +121,7 @@ function Heroe() {
       {/* Pie de foto: lo que se ve es el modelo real de una obra, no una ilustración. */}
       <p className="absolute bottom-6 right-5 hidden items-center gap-2 text-[13px] text-white/70 sm:right-8 md:flex">
         <span className="h-1.5 w-1.5 rounded-full bg-[#4ADE80]" aria-hidden="true" />
-        Obra Panorámica, Constructora Inspira · modelo 4D en Syncroniza
+        Obra Mirador de Tobalaba · modelo 4D en Syncroniza
       </p>
     </section>
   );
